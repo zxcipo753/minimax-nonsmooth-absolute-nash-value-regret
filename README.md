@@ -1,46 +1,90 @@
 # Exact Minimax Time Exponents for Nonsmooth Absolute Nash Value Regret in One-Point Dynamic Zero-Sum Games
 
-Qian Peng and Peiwei Wu · v1.0.0 · December 31, 2026
+Qian Peng and Peiwei Wu · December 31, 2026
 
-[GitHub repository](https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25821861) · [Repository](https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-## Result
+## Which value is being tracked?
 
-A joint controller chooses both actions and observes one exact payment per
-round. Regret is the absolute difference between cumulative payment and
-the value of the sum of the realized games. The absolute value is taken
-before expectation.
+A single play produces one exact payment. Write $S_T$ for the total and
+$v(F)=\inf_x\sup_y F(x,y)$. The absolute value is taken before expectation.
+The benchmark matters even on an interval. If the first half of the games
+charge $(1+x)/2$ and the second half charge $(1-x)/2$, the sum of stage
+values is zero while the value of the sum is $T/2$.
 
-For each fixed $p,q \ge 1$ with $D=p+q$, Theorem 1 gives the minimax time
-exponent $1-2/(D+6)$ on the product of Euclidean unit balls $B_p \times B_q$.
-The bounds match up to logarithmic factors. The upper bound has a
-dimension-dependent constant $C_D$ and allows non-anticipating adaptive
-sequences of bounded convex-concave payoffs, including boundary
-discontinuities. The lower bound holds even for smooth oblivious games.
+Let $D=p+q$ with $p,q\ge1$, $a=2/(D+6)$ and
+$R_T=T^{1-a}\lceil\log_2(2T)\rceil^a$.
 
-## Manuscript and exact checks
+| Benchmark and information | Guarantee |
+| --- | --- |
+| Aggregate value $V_T=v(\sum_t f_t)$, joint controller | Theorem 1 gives order $R_T$ at fixed dimension against non-anticipating games. A single adaptive choice of suffix forces this rate even on smooth games. Deterministic oblivious games force at least the time power $T^{1-a}$. |
+| Aggregate value, private players | Theorem 2 gives expected error at least $\lfloor T/2\rfloor/4$ even for cooperating players. One common uniform draw hidden until the field is fixed each round implements the joint policy. |
+| Sum of stage values $\sum_t v(f_t)$, private players | Theorem 3 gives the powers in $\min\{T,\sqrt T+T^{2/3}(P/r)^{1/3}\}$ up to logarithms and polynomial dimension factors. The lower bound on balls applies even to a joint controller. |
 
-[`main.tex`](main.tex) contains the proofs and bibliography. The finite
-checks in [`verify.py`](verify.py) use Python 3.8 or later and only the
-standard library. From the repository root, run
+For Theorem 3 the players know the horizon, the inradius lower bound
+$r$ and the budget $P$ for the sum of the two saddle-coordinate path
+lengths. The bodies have diameter at most one. Each player sees its own
+actions and scalar payoffs and uses independent coins. Under the same
+diameter convention, Corollary 1 shows that even one change of saddle
+can force aggregate error of order at least $\min\{1,P\}^4 R_T$ at
+fixed dimension. At zero motion the two values coincide.
 
-```sh
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
-```
+## Proofs and computational scope
 
-A successful run prints ten passing groups followed by
-`All finite exact checks passed.` The checks cover selected constants,
-geometric identities, sampling moments, counterexamples and the lower
-bound experiment. They do not simulate the full policy or certify the
-continuum proofs.
+[The manuscript](main.tex) allows bounded convex–concave games with
+boundary jumps on arbitrary full-dimensional compact convex factors.
+The anytime policy in Sections 2–5 has a dimension factor bounded by a
+numerical constant times $D^{147}$. Its polynomial real-operation count
+assumes supplied John normalizations, exact membership, comparisons,
+square roots, logarithms, exponentials and uniform real draws. The
+constants are large. The count gives no finite-bit guarantee.
+Appendix B gives a finite-horizon existence bound with dimension factor
+$C(D+1)^{32}$ via boundary covers and quadratic regularization. The
+finite minimax arguments in Section 9 and Appendix B give no efficient
+implementation guarantee.
 
-[`CITATION.cff`](CITATION.cff) describes the software release.
-[`.zenodo.json`](.zenodo.json) describes the accompanying preprint.
+## Reproducing the finite checks
 
-## Related work
+Use Python 3.8 or later with the standard library. From the directory
+containing [the verifier](verify.py), run
 
-Peiwei Wu and Qian Peng, *Exact Minimax Exponents for One-Point Dynamic
-Bandit Convex Optimization and Saddle-Point Games*, December 2026.
-The [Zenodo record](https://doi.org/10.5281/zenodo.25425653) and
-[companion repository](https://github.com/zxcipo753/one-point-dynamic-bco-and-saddle-minimax)
-are for that earlier paper.
+~~~sh
+python3 -I -B -W error verify.py
+~~~
+
+The process raises an exception on a failed check. A successful run ends
+with `All finite checks passed.` The constant, estimation, testing and
+ball-specific groups use integer and rational arithmetic. The selector
+tests compare midpoint decoding to independently minimized distances,
+scan for the first wrong bit and verify the conditional payment on that
+suffix. They include ties, both sides of a tie and the no-error default.
+
+The separately counted probe and path suite runs 4,850 cases. Its ten
+families contribute 4,840 cases in total, with 2,048 quadratic comparisons,
+126 geometric cases, 38 sublevel examples, 1,216 scale comparisons,
+16 feedback histories, 4 posterior coordinates, 810 saddle comparisons,
+384 private histories, 126 prefix bins and 72 variation budgets. Ten
+additional cases check the conversion of the moving-minimum channel
+from signed payoffs to $[0,1]$. Some scale, density and rounding checks
+use floating-point arithmetic. The counts refer to cases, each of which
+may test several identities.
+
+The program checks finite examples and parameter balances. It does not
+run the complete policy or prove the continuum bounds, concentration
+inequalities or minimax statements.
+
+## Relation to the earlier results
+
+The [original ball analysis](https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret/commit/b2f1dd935d44e62fa075b92cd46346f0a346bc4b)
+established the nonsmooth time power with a larger logarithmic upper
+bound. Appendix A retains the quadtree comparison on balls, and Section 6
+retains the common-saddle adaptation lower bound. Theorem 3 at zero
+budget strengthens the promised common-saddle guarantee.
+
+Wu and Peng's [one-point dynamic bandit and saddle-point paper](https://doi.org/10.5281/zenodo.25425653)
+gives the smooth aggregate upper rate and the oblivious lower power on
+balls. The current paper includes the testing and payment-control
+arguments and proves the matching adaptive logarithmic lower bound.
+
+[CITATION.cff](CITATION.cff) describes the verification software.
+[.zenodo.json](.zenodo.json) describes the preprint.

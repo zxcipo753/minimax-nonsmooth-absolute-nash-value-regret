@@ -1,6 +1,6 @@
 {
   "title": "Exact Minimax Time Exponents for Nonsmooth Absolute Nash Value Regret in One-Point Dynamic Zero-Sum Games",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-31",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Theorem 1 establishes the minimax time exponent 1-2/(D+6) for absolute Nash value regret on B_p × B_q for each fixed p, q ≥ 1, where D=p+q ≥ 2 and B_d is the Euclidean unit ball in dimension d. The bounds match up to logarithmic factors. The constant C_D in the upper bound depends on the fixed dimension D. A joint controller chooses an action pair and observes only its payment. Regret is the absolute difference between cumulative payment and the value of the sum of the realized games, with expectation taken after the absolute value. The upper bound allows adaptive, non-anticipating sequences of bounded convex-concave payoffs, including discontinuities at the boundary. The lower bound already holds for smooth oblivious games. For the upper bound we cover the domain by oriented boxes adapted to symmetric sections of the accumulated game. An entropy identity controls the number of boxes, and an integral potential bounds the interpolation error as the boxes change. The resulting policy requires no advance knowledge of the horizon. We also quantify the cost of adapting to a common saddle when its existence is unknown in advance.",
+  "description": "A joint controller chooses an action pair in a changing zero-sum game and observes only the payment at that pair. We measure the expected absolute difference between cumulative payment and the value of the sum of the realized games. On a product of full-dimensional compact convex bodies of joint dimension D, the minimax order against non-anticipating adversaries is T^(1−2/(D+6)) (log(eT))^(2/(D+6)) for fixed D, with polynomial dimension factors. An anytime policy uses a weighted cover of symmetric sections to handle bounded convex–concave payoffs, including boundary discontinuities. Given separate John normalizations and exact membership oracles, its per-round real-arithmetic cost is polynomial in time and dimension. A finite-horizon minimax argument using quadratic regularization gives a smaller dimension factor. One adaptive choice of continuation forces the logarithm on smooth games. Deterministic oblivious games already force the same power of T. Two cooperating players with independent private randomness who observe only their own moves and the common payment incur linear worst-case aggregate error. One shared private uniform draw per round suffices for the joint guarantee. For the sum of the individual game values, independent players attain the order √T + T^(2/3)(P/r)^(1/3), capped at T, up to logarithms and polynomial dimension factors, where P bounds the path length of stage saddles and r is an inradius bound. A matching lower bound on balls holds even for a joint controller. A single saddle change of fixed positive budget can preserve the full aggregate-value rate.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret",
