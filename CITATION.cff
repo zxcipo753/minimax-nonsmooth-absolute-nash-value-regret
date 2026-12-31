@@ -1,0 +1,16 @@
+cff-version: "1.2.0"
+message: "If you use the verification software, please cite this release."
+type: software
+title: "Exact Minimax Time Exponents for Nonsmooth Absolute Nash Value Regret in One-Point Dynamic Zero-Sum Games"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret"
+license: CC-BY-4.0

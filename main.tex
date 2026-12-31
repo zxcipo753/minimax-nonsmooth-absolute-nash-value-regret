@@ -1,0 +1,1580 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  citecolor=blue!50!black,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Exact Minimax Time Exponents for Nonsmooth Absolute Nash Value Regret in One-Point Dynamic Zero-Sum Games},
+  pdfauthor={Qian Peng and Peiwei Wu}
+}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+
+\title{Exact Minimax Time Exponents for Nonsmooth Absolute Nash Value Regret in One-Point Dynamic Zero-Sum Games}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+  \and Peiwei Wu}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Theorem~\ref{thm:main} establishes the minimax time exponent $1-2/(D+6)$
+for absolute Nash value regret on $B_p \times B_q$ for each fixed
+$p,q\ge 1$, where $D=p+q\ge 2$ and $B_d$ is the Euclidean unit ball
+in dimension $d$.
+The bounds match up to logarithmic factors. The constant $C_D$ in the
+upper bound depends on the fixed dimension $D$.
+A joint controller chooses an action pair and observes only its payment.
+Regret is the absolute difference between cumulative payment and the
+value of the sum of the realized games, with expectation taken after
+the absolute value. The upper bound allows adaptive, non-anticipating
+sequences of bounded convex-concave payoffs, including discontinuities at
+the boundary. The lower bound already holds for smooth oblivious games.
+For the upper bound we cover the domain by oriented boxes adapted to
+symmetric sections of the accumulated game. An entropy identity controls
+the number of boxes, and an integral potential bounds the interpolation
+error as the boxes change. The resulting policy requires no advance
+knowledge of the horizon. We also quantify the cost of adapting to a
+common saddle when its existence is unknown in advance.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A single crease illustrates the difficulty of learning a nonsmooth game
+from one payment per round. Consider the payoff
+\[
+  f(z) = 1/2 + |x_1 - 1/3|/4, \qquad z=(x,y).
+\]
+In $[0,1]^D$, the crease cuts $s^{1-D}$ dyadic cubes of side $s$.
+On each of them the midpoint of an edge parallel to the first axis
+lies $s/12$ below the chord. The sum of just these defects is
+$s^{2-D}/12$, which diverges for $D>2$. The function is constant along
+the crease, yet an isotropic subdivision repeatedly pays to resolve it
+in every tangential direction. The same count holds up to a constant
+on a product of balls by restricting the other coordinates to a small
+interior box.
+
+The distinction between curvature across the crease and flatness along
+it suggests using long, oriented boxes. In a changing game even the
+orientation is unknown before play. An accurate estimate of yesterday's
+game may suggest a new set of corners, but today's observation cannot
+reveal what any of them paid yesterday. We address these two difficulties
+separately. A volume estimate limits the number of corners needed on each
+round. A second argument controls the sum of the interpolation errors
+incurred with the successive choices of corners.
+
+\subsection{Model and benchmark}
+
+Let $B_d$ denote the closed Euclidean unit ball in $\mathbb R^d$, and
+write $|\cdot|$ for the Euclidean norm of a vector. On each round $t$,
+a joint controller plays $(X_t,Y_t)\in B_p\times B_q$, pays
+$f_t(X_t,Y_t)$ and observes only this scalar. The Borel function
+$f_t:B_p\times B_q\to[0,1]$ is convex in the minimizing variable $x$
+and concave in the maximizing variable $y$. We impose no continuity
+condition on the unit spheres.
+
+Before the controller draws its fresh private randomness, the field
+$f_t$ is fixed and jointly measurable in the pre-play information and its
+arguments. This information may include all past fields, draws and
+payments. The fresh draws are independent of it. A policy uses only
+observable history, internal state and private randomness, measurably.
+Thus an adversary may adapt to past play. All comparisons concern the
+fields realized on the same run. We write $\mathbb E_t$ for conditional
+expectation given the pre-play information, including the current field.
+
+For a game $F$ on the indicated product let $v(F)=\inf_x\sup_y F(x,y)$.
+The payment, benchmark and absolute Nash value regret are
+\[
+  S_t=\sum_{i\le t} f_i(X_i,Y_i),\qquad
+  V_t=v\biggl(\sum_{i\le t}f_i\biggr),\qquad
+  N_T=|S_T-V_T|.
+\]
+Both $S_t$ and $V_t$ start at zero and have increments in $[0,1]$.
+Monotonicity and translation by constants give
+$|v(F)-v(G)|\le\|F-G\|_\infty$. To see measurability, a contraction of
+$y$ toward zero loses arbitrarily little in a bounded concave slice.
+Interior continuity then gives the same supremum over interior rational
+points. This supremum is bounded and convex in $x$, so the analogous
+countable infimum suffices. No saddle on the original closed product
+need be attained.
+
+Taking the absolute value before expectation rules out cancellation
+between different runs. For example, for $p=q=1$ and the repeated game
+$f(x,y)=(1+xy)/2$, a single fair coin can choose between playing $(1,1)$
+throughout and playing $(1,-1)$ throughout. The signed discrepancy has
+mean zero, while $N_T=T/2$ on every run.
+
+\subsection{Main results}
+
+\begin{theorem}\label{thm:main}
+For each fixed $p,q\ge 1$, put $D=p+q$ and
+$\rho=1-2/(D+6)=(D+4)/(D+6)$. On $B_p \times B_q$, for every integer
+$T\ge 1$,
+\[
+ cT^\rho \le \inf_\pi\sup_{f_{1:T}} \mathbb E_\pi N_T
+ \le C_D T^\rho (1+\log T)^{1+2(D+2)/(D+6)}.
+\]
+Here $c>0$ is absolute and the regret constant $C_D$ depends on the
+fixed dimension $D$. The lower bound holds even for deterministic
+oblivious sequences of jointly $1$-Lipschitz fields with $1$-Lipschitz
+gradients. A single policy attains the upper bound against non-anticipating
+adversaries at every deterministic horizon without knowing it in advance.
+Its per-round operation count is polynomial in time and dimension in the
+real arithmetic model of Section~\ref{sec:complexity}.
+\end{theorem}
+
+We use $\widetilde{O}_D$ to suppress logarithms of the horizon and
+constants depending on $D$. Throughout, $\log$ denotes the natural
+logarithm unless the base is specified.
+
+\begin{theorem}\label{thm:tree}
+A quadtree with staggered observation intervals attains
+$\widetilde{O}_D(T^{(D+1)/(D+2)})$ expected absolute Nash value regret
+with one observation per round. The difference between its exponent
+and $\rho$ is
+$(D-2)/((D+2)(D+6))$.
+\end{theorem}
+
+A common roundwise saddle is a pair $(x_*,y_*)$ satisfying
+$f_t(x_*,y)\le f_t(x_*,y_*)\le f_t(x,y_*)$ for every $x,y$ and every
+round $t$ on the realized sequence.
+
+\begin{theorem}\label{thm:motion}
+Under the promise of a common roundwise saddle, a controller can achieve
+expected regret $\widetilde{O}_D(T^{3/4})$, improved to
+$\widetilde{O}(T^{2/3})$ for $D=2$. Every policy attaining
+$\widetilde{O}_D(T^\rho)$ on unrestricted sequences has worst-case
+expected regret at least $T^\rho/\operatorname{polylog}_D(eT)$ even
+on sequences with a common saddle.
+\end{theorem}
+
+\subsection{Related work and proof outline}
+
+Wu and Peng~\cite[Theorem~3]{wu-peng} studied the aggregate value
+benchmark in one-point dynamic saddle-point games. We adapt their
+smooth testing experiment and the argument that controls the last
+interval of play. Both arguments are proved here. The problem for
+nonsmooth upper bounds is to learn enough of the accumulated game to
+make that last interval comparison from a single payment per round.
+
+Section~\ref{sec:tree} proves Theorem~\ref{thm:tree} by summing chord
+defects on two-dimensional fibers. To reach the exponent in
+Theorem~\ref{thm:main}, Section~\ref{sec:inward} derives a spatially
+varying error allowance. Sections~\ref{sec:sections} and~\ref{sec:cover}
+turn this allowance into an estimate of the cumulative game.
+Section~\ref{sec:play} uses that estimate to control actual payments.
+Section~\ref{sec:lower} proves the matching lower bound, and
+Section~\ref{sec:motion} uses the same experiment to prove
+Theorem~\ref{thm:motion}.
+
+\subsection{Minimax, concentration and the last interval}\label{sec:tools}
+
+For a continuous convex-concave function on compact convex sets,
+finite nets and the finite minimax theorem~\cite{minimax} give saddle
+equality and attainment. Indeed, the barycenters of optimal mixtures
+on a net satisfy the two saddle inequalities up to the uniform modulus
+of continuity at the mesh size, by Jensen's inequality. Compactness
+gives a saddle in the limit. We use this argument on compact products
+strictly inside the original domain.
+
+Suppose a martingale difference $X$ has $|X|\le B$ and conditional
+second moment at most $B$, where $B\ge1$. Its conditional absolute
+moments of order $k\ge2$ are at most $B^{k-1}$. For $|s|\le1/(2B)$,
+the exponential series therefore gives a conditional moment generating
+function at most $\exp(2s^2B)$. Iterating with $s=\pm\gamma/(4B)$
+shows that for any prefix of length $t\le T$ and $0<\gamma\le1$,
+\begin{equation}\label{eq:tail}
+ \Pr\biggl\{\biggl|\sum_{i=1}^t X_i\biggr|\ge\gamma T\biggr\}
+ \le 2\exp\bigl(-T\gamma^2/(8B)\bigr).
+\end{equation}
+For centered increments bounded by $b$ we also use the two-sided bound
+$2e^{-w}$ at $b\sqrt{2Tw}$, obtained by iterating Hoeffding's
+lemma~\cite{hoeffding} conditionally. Simultaneous prefix estimates
+control any interval at twice the prefix error, even if the interval is
+selected after the run. All activity indicators used in the estimates
+are determined before the current payment.
+
+Let $W_t$ be a benchmark starting at zero with increments in $[0,1]$.
+The controller enters high mode on round $t$ if
+$S_{t-1}\ge\widehat W_{t-1}$, and low mode otherwise. Suppose
+$|\widehat W_t-W_t|\le E$ at all prefixes and every high interval
+$(l,r]$ beginning at a mode reset satisfies
+\[
+ S_r-S_l\le W_r-W_l+L.
+\]
+Suppose also that the reverse inequality with error $L$ holds on low
+intervals. If the last interval is high, its first decision follows
+initialization or a low decision, so $S_l-W_l\le E+1$. The interval
+bound gives $S_T-W_T\le E+1+L$, while the last high decision gives
+$S_T-W_T\ge-E-1$. Low mode reverses the signs. Thus the absolute error
+is at most $E+1+L$ regardless of the number of switches. With a forced
+reset at a time $a>0$, the bound increases by $|S_a-W_a|$.
+
+\section{A staggered quadtree on two-dimensional fibers}\label{sec:tree}
+
+The crease in the introduction has a large total midpoint defect in
+high dimension. On a square, however, monotonicity of the slopes bounds
+the total over an entire level uniformly in the mesh. This observation
+leads to an independent proof of Theorem~\ref{thm:tree}. We discretize all but one
+coordinate on each side and use a separate quadtree on each resulting
+pair of one-dimensional fibers.
+
+\subsection{A finite comparison game}
+
+Let $h=2^{-j}$, $j\ge3$. In the first $d-1$ coordinates of either ball,
+the base points form a lattice of mesh $h/D$ restricted to the open
+unit ball. For $d=1$ there is just the empty coordinate. Rounding each
+coordinate toward zero gives error at most $h$ and never increases the
+norm. In the exceptional case of rounding to the sphere, moving a nonzero
+coordinate one mesh toward zero adds at most $h$. Above each base point
+$u$ the last coordinate is $\sqrt{1-|u|^2}\,s$, with comparison list
+$s\in[-1+h,1-h]$ on $2/h$ equal subintervals including endpoints. The
+new fiber before trimming is at least as long as the old one. Trimming
+and taking a nearest list point cost at most $2h$ in the last coordinate,
+so the list is a $4h$-net.
+Counting lattice points gives at most $P_0=(3D/h)^{D-2}$ fiber pairs
+and $n_d\le(3D/h)^d$ pure actions on a side of dimension $d$.
+
+For any row action $x$, a net point within $4h$
+of $(1-4h)x$ is $(1-4h)x+4h b$ with $|b|\le1$. Convexity increases
+the per-round row cost by at most $4h$ against all opposing actions.
+The column case follows by negation. Let $C_t$ be the table of
+cumulative payoffs on these lists and let $W_t$ be its mixed value.
+At the barycenter of an optimal row mixture, Jensen's inequality
+bounds every listed column payoff by $W_t$. Approximating the remaining
+columns gives $V_t\le W_t+4hT$. At the barycenter of an optimal
+column mixture the analogous row estimate and weak duality give
+$V_t\ge W_t-4hT$.
+
+On each half of the normalized fiber, distance to the near endpoint runs
+through $[2^i h,2^{i+1}h]$, $0\le i<j$. Every strip length is at most
+the available distance on either side. After rescaling a strip to $[0,1]$
+the outer secants of a bounded convex slice bound its slopes between
+$-1$ and $1$. The same holds for concave slices. The $4j^2 P_0$ or fewer
+unit squares each have their own quadtree down to depth $j$.
+
+\subsection{Interpolation over a leaf's lifetime}
+
+A leaf has eight labels, four corners and four edge midpoints, measuring
+the sum over rounds of its own active lifetime only. A horizontal defect
+is endpoint average minus midpoint, a vertical defect its negative.
+All four are nonnegative. Bilinear interpolation of the corners of a
+lifetime sum errs by at most twice the largest defect. Indeed the signed
+chord error of a convex slice is nonnegative concave and bounded above by
+twice its central value by interpolation to the farther endpoint. For
+one inequality convexity first bounds the interior value by the two
+vertical sides, whose excesses above their chords are so controlled.
+For the other inequality concavity first uses the horizontal sides.
+
+The restriction to a leaf's lifetime matters. The convex functions
+$|u|$ and $u^2$ agree at $-1,0,1$ and differ by $1/4$ at $1/2$.
+A child midpoint value on a past round therefore cannot be recovered
+even from the exact parent measurements.
+
+After a round, a nonterminal leaf splits if any estimated defect exceeds
+$8hT$. The lifetime then ends, the corner estimates freeze, and four
+children begin at zero next round. A comparison entry is estimated by
+summing interpolants on its path through the frozen nodes and active
+leaf, with deterministic ownership of edges. Each round occurs once on
+that path. If all lifetime label errors are at most $hT$ at all prefixes,
+a split has true defect greater than $6hT$. The preceding test and
+the one-round bound limit each
+nonterminal defect to $10hT+1$, including the last round of a lifetime.
+The error at such a node is at most $2(10hT+1)+hT$, including the
+error in its corner estimates. At depth $j$, separate Lipschitz bounds
+give interpolation error at most $2hT$. Thus for $hT\ge1$ the cumulative
+table and its value have error at most
+\begin{equation}\label{eq:tree-error}
+  E=24(j+1)hT.
+\end{equation}
+
+At a level with side $s=2^{-i}$ the sum of horizontal midpoint defects
+along a full line for one field is at most $s/2$. Each defect is $s/4$
+times the difference between adjacent half-edge slopes and the slopes
+are monotone in $[-1,1]$. There are $1+1/s$ lines and multiplicity at
+most two. The corresponding vertical bound uses negation. The total per
+square per level per round is at most $4$, including any active subset
+by nonnegativity. At most $1/h$ splits per level per square can occur
+on the accuracy event. An integer cap for labels, also dominating each
+pure action count since $\max(p,q)\le D-1$, is
+\[
+  M=\left\lceil 32j^2P_0(1+4j/h)+(3D/h)^{D-1}\right\rceil.
+\]
+There are at most $L_0=64j^2P_0\,4^j$ potential node labels over all
+trees, including inactive ones, by summing the geometric series.
+
+\subsection{One observation per round}
+
+We choose the confidence parameter $w$ and restrict the mesh by
+\begin{equation}\label{eq:tree-budget}
+  w=\lceil\log_2(64(T+1)^5(L_0+2M+4))\rceil,\qquad
+  Th^3\ge 32 M w.
+\end{equation}
+One draw assigns the round to measurement, cost estimation or
+exploitation with respective probabilities $h,h,1-2h$. A measurement
+selects a uniform active label. The controller plays its point and
+credits only that label with the payment multiplied by the number of
+active labels divided by $h$.
+A label has zero increment otherwise, including while inactive. If the
+cap would be exceeded, the controller stops measuring and uses arbitrary
+plays. The stopped processes retain the read that triggers the
+attempted overflow and have zero increments from the next round on.
+This convention makes the decision to record each read predictable.
+
+The mixed value of the estimated table determines the mode as in
+Section~\ref{sec:tools}. At the start of a high interval after prefix
+$l$, the controller freezes an optimal maximizing mixture $v$ for that
+table. Exploitation draws the row from the current weights and the
+column independently from $v$. The cost estimation
+draw samples a uniform row and a column from $v$, crediting that row
+with the payment times $n_p/h$. In low mode a minimizing row mixture $u$
+is frozen, the columns learn, and their costs are one minus the payment,
+scaled by $n_q/h$ on cost estimation rounds. Cost estimates are zero on other
+rounds. Weights start uniform at each reset and are multiplied by
+$\exp(-\gamma c_i)$ on estimated costs $c_i$, with $\gamma=h^2/M$.
+Finite optimal mixtures have measurable choices, for instance enumeration
+of linear program bases with deterministic tie breaking.
+
+For every potential lifetime label, pure active cost (zero outside its
+mode) and the predictable weight average of costs, the increments are
+unbiased for the indicated quantities given the field and past. Their
+centered versions satisfy \eqref{eq:tail} with $B=M/h$ by nonnegativity, range and
+conditional mean at most one. The actual payment about its conditional
+mean obeys the same bound. A union bound using \eqref{eq:tree-budget} gives all prefix
+errors at most $hT$ except with probability at most $(T+1)^{-2}$.
+The split count already includes the first attempted overflow and
+excludes it on this event. Duplicate points have distinct labels.
+
+On any mode interval the estimated weighted cost is at most $T+2hT$.
+Comparing the log total weight with the best individual log weight,
+using $e^{-x}\le1-x+x^2/2$ for $x\ge0$ and $c_i^2\le (M/h)c_i$,
+bounds estimated regret by
+\[
+  \frac{\log n_d}{\gamma}
+  +\frac{\gamma M}{2h}(T+2hT)\le 2hT .
+\]
+The two interval comparisons with true costs add at most $4hT$,
+including the comparison with the best action chosen in hindsight.
+Actual payments
+differ from total exploitation means by at most $4hT$ on the interval,
+including both types of exploration. In high mode
+$\min_i(C_lv)_i\ge W_l-2E$ by \eqref{eq:tree-error}, so
+\[
+  W_r\ge\min_i(C_rv)_i
+  \ge W_l-2E+\min_i((C_r-C_l)v)_i .
+\]
+This gives the high interval inequality with $L=2E+10hT$.
+In low mode $\max_i(u^\top C_l)_i\le W_l+2E$ and $W_r$ is at most the
+corresponding terminal maximum, giving the reverse inequality. The
+last interval argument and the net approximation therefore bound
+$N_T$ by $3E+1+14hT$ on the accuracy event. On its complement,
+$N_T\le T$. The finest dyadic choice satisfying \eqref{eq:tree-budget} has
+$h=O_D((\log^4(eT)/T)^{1/(D+2)})$, by substituting
+$M=O_D(j^3 h^{1-D})$ and $w=O_D(\log(eT))$ in the feasible range.
+If there is no such choice the trivial bound covers the bounded initial
+range of horizons. This proves Theorem~\ref{thm:tree}. For $D=2$ the
+resulting exponent is $3/4$.
+
+\subsection{Why isotropic refinement loses the exponent}
+
+For the example in the introduction, the dyadic interval of side
+$s=2^{-i}$ containing $1/3$ has fractional offset $1/3$ or $2/3$.
+Substitution gives the stated defect $s/12$. Even resetting every
+child to zero fails to prevent the proliferation of cells. With the
+same game on every round and exact measurements, a crease cell splits
+after $\lfloor96hT\,2^i\rfloor+1$ active rounds at threshold $8hT$.
+For $h=2^{-m}$, $T=2^{3m}$ and $m\ge10$, the sum of these lifetimes
+on a path through depth $m-9$ is at most
+\[
+  192T/512+m<T.
+\]
+Thus the isotropic rule creates at least a constant times $h^{1-D}$
+labels for fixed $D$.
+
+The level count also persists across normalized fibers. For example,
+put the crease in the last row coordinate and average its location
+uniformly over $[1/4,3/8]$. For row bases of norm at most $1/4$, the
+fiber half-length is in $[\sqrt{15}/4,1]$. The normalized crease is
+then in $[1/4,1/2]$, a strip on which its offset falls in the middle
+half of a dyadic interval with probability bounded below at every
+sufficiently fine level. A positive fraction of bases meet the norm
+restriction. Averaging therefore gives locations with a large level
+count even after normalization. The lifetime calculation above concerns
+the isotropic cube rule. Neither count implies that the cells can carry
+independently variable payoffs.
+
+\section{Inward comparisons and weighted accuracy}\label{sec:inward}
+
+The larger of the two action lists in Section~\ref{sec:tree} can already exceed
+$h^{-D/2}$ in size.
+There is a second difficulty. A bounded convex slice on a ball can be
+flat until an arbitrarily thin outer shell, then rise to one. For example,
+$f_\epsilon(x)=(1-(1-x)/\epsilon)_+$ on $[-1,1]$ has slope $1/\epsilon$
+on the outer interval for $0<\epsilon<1$. The limiting function is one
+at $x=1$ and zero elsewhere. Estimating
+every point of that shell to the same absolute precision would charge
+for slopes that cannot occur at an interior minimum. This section derives
+a spatially varying error allowance that can be checked from values alone.
+
+For the sharper bound let $h=2^{-m}$ with $m\ge2$ even,
+$R=32m$, $b=8DRh\le1/4$. We set
+\[
+  r=\frac1{16D},\qquad \eta=2^{-16}r,\qquad \beta=2^{-12}\eta .
+\]
+Let $\Omega$ be the product of balls of radii $1-b$ and $P$ the product
+of balls of radii $1-b+\beta h$. Write $P_{1/2}$ for the intermediate
+product with radii $1-b+\beta h/2$. Let $U$ have independent coordinates
+with density proportional to $e^{-|u|/h}$ on $[-Rh,Rh]$. Define
+\begin{equation}\label{eq:smoothing}
+  \begin{aligned}
+    g_t(z)&=\mathbb E_U f_t(z+U),\qquad F_t=T^{-1}\sum_{i\le t}g_i,\\
+    A_t(z)&=h\bigl(4+x\cdot\partial_xF_t(z)-y\cdot\partial_yF_t(z)\bigr).
+  \end{aligned}
+\end{equation}
+
+These definitions apply pathwise to each realized sequence, with
+normalization by $T$ even on short prefixes. Some fields may be set
+to zero. The support of $z+U$ stays strictly inside both unit balls
+for $z\in P$ since $|U|\le DRh$ and $b-\beta h-DRh\ge h$. Thus the
+smoothed fields extend to a neighborhood of $P$.
+The mixed signs in \eqref{eq:smoothing} will always correspond to the minimizing and
+maximizing variables in that order.
+
+The combined effect of smoothing and shrinking satisfies
+\begin{equation}\label{eq:transfer}
+  |T v_\Omega(F_t)-V_t|\le bt .
+\end{equation}
+Indeed, for a row center $x\in(1-b)B_p$ and any $y\in B_q$,
+\[
+  g_i(x,(1-b)y)\ge \mathbb E f_i(x,(1-b)y+U_y)\ge f_i(x,y)-b .
+\]
+Independence permits Jensen's inequality in the row noise conditional
+on the column noise. Concavity then gives the second inequality since
+$U_y/b\in B_q$. Likewise $g_i((1-b)x,y)\le f_i(x,y)+b$ for
+$x\in B_p$ and $y\in(1-b)B_q$. Summing and taking the appropriate
+extrema proves \eqref{eq:transfer}.
+
+\subsection{Local comparison of the radial scales}\label{sec:scale}
+
+With $F=F_t$, $A=A_t$, on $P$ we have
+\begin{equation}\label{eq:local}
+  \frac18\le A(z')/A(z)\le8\quad (|z'-z|\le4rh).
+\end{equation}
+Indeed a convex slice on the unit ball of range at most one has
+$x\cdot\nabla f\ge|\nabla f|-1$, by the supporting plane evaluated in
+the gradient direction. Negation works in the other variable. At
+distance $d$ from the sphere each slope norm is at most $1/d$. These
+bounds and separate interior Lipschitz continuity imply joint local
+Lipschitz continuity. Differentiation of the convolution averages the
+almost everywhere partial derivatives, continuously by translation of
+the integrable kernel. This also follows from one-dimensional absolute
+continuity on coordinate lines and dominated convergence. The size bounds are
+\begin{equation}\label{eq:slopes}
+  2h\le A,\qquad |\partial_x F|+|\partial_y F|\le 2A/h,\qquad A\le4.
+\end{equation}
+Indeed the slope estimate before smoothing gives
+$A/h\ge 4-2t/T+(1-DRh)(|\partial_xF|+|\partial_yF|)$.
+The upper bound follows from the interior margin $b-\beta h-DRh\ge h$
+and $h\le1/4$. To prove \eqref{eq:local}, express both averages in the
+same integration variable $w$. On the overlap of the two supports the
+density ratio is at most $\exp(4Dr)<2$. The integrand
+$4+(x,-y)\cdot T^{-1}\sum_{i\le t}\nabla f_i(w)$
+is at least two and at most $4+2/h$ on the support. On the overlap the
+change of center alters it by at most $8r$. On the part of either support
+missed by the other the probability is at most $2D e^{-R+1}$ by the
+one-dimensional tail and a union bound. Its contribution is less than
+one since $b\le1/4$ and $e^{-R}\le h^{32}$. Thus
+$A(z')/h\le 2(A(z)/h+8r)+1\le8A(z)/h$. Exchanging the centers gives
+the reverse bound.
+
+For $z=(x,y)$ write $x^-=(1-rh)x$, $y^-=(1-rh)y$ and set
+\[
+  d_F(z)=F(x,y^-)-F(x^-,y),\qquad P_F(z)=4h+d_F(z)/r .
+\]
+Convexity and concavity at $z$ and at $z^-=(x^-,y^-)$ give
+\begin{equation}\label{eq:secant}
+  \frac{r}{1-rh}(A(z^-)-4h)\le d_F(z)\le r(A(z)-4h).
+\end{equation}
+For the lower bound the comparison runs through $(x^-,y^-)$.
+Specifically the row difference there is at least
+$rh\, x\cdot\partial_x F(z^-)$, and the column difference is at least
+$-rh\, y\cdot\partial_y F(z^-)$. For the upper bound the two differences
+run through $z$ instead.
+Combining \eqref{eq:secant} with \eqref{eq:local} and~\eqref{eq:slopes} gives
+\[
+ A(z)\ge P_F(z)\ge \frac{A(z^-)-4rh^2}{1-rh}
+ \ge A(z)\frac{1/8-2rh}{1-rh}\ge A(z)/16 .
+\]
+If an estimate $H$ satisfies
+\begin{equation}\label{eq:accuracy}
+  |H(z)-F(z)|\le\eta A(z)\quad(z\in P),
+\end{equation}
+then $\widehat A=P_H$ satisfies
+\begin{equation}\label{eq:proxy}
+  A/32\le \widehat A\le 2A
+\end{equation}
+since the secant error is at most $16\eta A/r$. Also
+$d_F(z)\ge r(A(z)/16-4h)$ and each cross point has error at most
+$8\eta A(z)\le rA(z)/16$. In particular on $\Omega$,
+\begin{equation}\label{eq:cross}
+  H(x^-,y)\le F(x,y^-)+8rh,\qquad
+  H(x,y^-)\ge F(x^-,y)-8rh .
+\end{equation}
+These inequalities require neither smoothness of $H$ nor a global
+Lipschitz bound on the original fields.
+
+\subsection{From a weighted estimate to actions}
+
+On $\Omega$ our estimate $H$ extends a finite product table by choosing
+the nearest grid point separately in each factor. Both pure orders
+$\max_y\min_x H(x,y)$ and $\min_x\max_y H(x,y)$ are attained and can be
+computed by enumeration, even if $H$ is discontinuous. For a saddle
+$(x_*,y_*)$ of $F$ on $\Omega$, \eqref{eq:cross} gives
+\[
+ \begin{aligned}
+ H(x,y_*^-)&\ge F(x^-,y_*)-8rh\ge v_\Omega(F)-8rh,\\
+ H(x_*^-,y)&\le F(x_*,y^-)+8rh\le v_\Omega(F)+8rh .
+ \end{aligned}
+\]
+Weak duality puts both orders within $8rh$ of the value. Let $y_H$
+maximize the lower order and $x_H$ minimize the upper order. A second
+application of \eqref{eq:cross} gives
+\begin{equation}\label{eq:frozen}
+  \min_x F(x,y_H^-)\ge v_\Omega(F)-16rh,\qquad
+  \max_y F(x_H^-,y)\le v_\Omega(F)+16rh .
+\end{equation}
+The first application determines the sign of the discrepancy up to a
+small error. The second supplies actions that the controller can hold
+fixed against every opposing action. An accurate estimate of the value
+alone would give no such guarantee.
+
+\section{Symmetric sections of a game}\label{sec:sections}
+
+For an interior game $F$ as above, center $z=(x,y)$ and displacement
+$w=(u,v)$ such that $z\pm w\in P$, write
+\[
+  G_z(w)=\tfrac12\{F(x+u,y)+F(x-u,y)-F(x,y+v)-F(x,y-v)\}.
+\]
+The dependence on the game is linear. The two nonnegative summands
+$G_z(u,0)$ and $G_z(0,v)$ are separate midpoint defects. For $a>0$,
+\[
+  K_z(a)=\{w:z\pm w\in P,\ G_z(w)\le a\},\qquad K_z=K_z(A(z)).
+\]
+For interior centers these bodies are convex and centrally symmetric.
+The product of the row and column sections through zero contains the
+body and lies in twice the body, by averaging a row displacement and a
+column displacement. Whenever the ball of radius $\beta h$ about $z$
+lies in $P$, equations \eqref{eq:local} and~\eqref{eq:slopes} bound
+the defect on the corresponding ball of displacements by
+$32\beta A(z)<A(z)$. Hence $\beta h B_D\subset K_z$.
+
+\subsection{Local interpolation and changes of center}\label{sec:interpolation}
+
+For $z \in \operatorname{int} P$ and a convex-concave $g$ continuous on $P$,
+let
+\[
+ J=\max_{w\in K_z(a)} G_z^g(w),
+\]
+where the superscript specifies the game used to compute the defect.
+Continuity on the compact section ensures attainment. The smoothed
+games in \eqref{eq:smoothing} have finite convex-concave extensions to a neighborhood
+product of $P$, so this condition holds without any continuity
+assumption on the original spheres. The interior condition gives
+supporting planes at the central point of each slice.
+
+For $u,v$ in the two coordinate
+sections, the average of the two horizontal defects in $g$ with
+offset $u$ at $y\pm v$ is at most
+$G_z^g(u,0)+G_z^g(0,v)\le2J$. Indeed the four-corner average is at most
+the average at $(x\pm u,y)$ by concavity. Reversing the roles and signs
+gives the identical bound on vertical defects. Each is at most $4J$.
+Consequently at each such $y+v$ the deviation from a row supporting
+plane at $x$ is in $[0,8J]$ throughout the row section, by summing
+the two opposite deviations. On the section scaled by $0\le s\le1$ the
+bound is $8sJ$ by convexity. The analogous statement holds after
+negation in the column.
+
+Two consequences follow by canceling affine terms.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item If $z'=z+d$ and $d\pm e\in s K_z(a)$ for $0\le s\le1$, then
+$G_{z'}^g(e)\le16sJ$. The endpoints and middle of each slice in this
+defect lie in the product of the translated scaled sections. Subtracting
+the supporting affine function on each slice bounds its gap by $8sJ$.
+\item Tensor interpolation from independent row and column distributions
+with means $x,y$ and supports in the translated scaled sections errs by
+at most $16sJ$ at $z$. The two successive Jensen errors each cost at
+most $8sJ$.
+\end{enumerate}
+The product structure is essential. For $g(x,y)=(1+xy)/2$ on
+$[-1,1]^2$ all slice defects vanish at zero. Equal mass on the two
+diagonal corners gives mean payoff one, while independent uniform signs
+give $1/2$, the correct value at the origin.
+
+To compare sections at nearby centers, set
+\[
+  C=256/\beta,\qquad \ell=1/(1024 C),\qquad \kappa=\ell^2 .
+\]
+
+Whenever $z$ has margin $\beta h$ in $P$, $a\ge A(z)$ and
+$d\in\frac14 K_z(a)$,
+\begin{equation}\label{eq:growth}
+  A(z+d)\le C a.
+\end{equation}
+The estimate also holds with margin $\beta h/2$. To treat both cases,
+write $t_0=\beta h$ or $\beta h/2$ for the available margin. For $v$ in
+the column section, convexity in the row and concavity in the column give
+\[
+ \sum_{\pm}x\cdot\partial_x F(x,y\pm v)
+ \le \frac{2}{t_0}\bigl(F(x+t_0x,y)-F(x,y)+a\bigr)
+ \le \frac{4a}{t_0}.
+\]
+Here the forward secant uses the central column defect.
+Equations \eqref{eq:local} and~\eqref{eq:slopes} bound the change in
+$F$ by $16t_0 A(z)/h\le a$. Each pairing on the
+left is at least $\tfrac12|\partial_x F|-1$ by the slope estimate
+used in \eqref{eq:slopes}. Hence each row gradient norm is at most $12a/t_0$.
+
+If $u$ lies in one quarter of the row section, the ball of radius
+$t_0/2$ about $x+u$ lies in the translated row section by convexity
+and the included ball. Throughout that ball the residual after
+subtracting a row support at $x$ is in $[0,8a]$ by the argument above
+with $g=F$. Its gradient at $x+u$ has norm at most $16a/t_0$ by
+secants. Exchanging the blocks and using $-F$ gives the column bound.
+Consequently
+\[
+ A(z+d)\le4h+56ha/t_0\le(2\beta+112)a/\beta\le Ca,
+\]
+which proves \eqref{eq:growth} at both margins.
+
+If $z\in\Omega$ and $d\in\kappa K_z$, then $z'=z+d$ belongs to
+$P_{1/2}$ and
+\begin{equation}\label{eq:neighbors}
+  C^{-1} A(z)\le A(z')\le C A(z),\qquad
+  \ell K_z\subset K_{z'}\subset \ell^{-1} K_z .
+\end{equation}
+Indeed $z'$ lies between $z$ and a point of $P$ with interpolation
+weight $\kappa<1/2$, so $z'\in P_{1/2}$. Since $d\pm4d\in5\kappa K_z$,
+part (i) gives $G_{z'}^F(4d)\le80\kappa A(z)$. Applying \eqref{eq:growth} in reverse with
+$a'=\max(A(z'),80\kappa A(z))$ proves the lower comparison since
+$80C\kappa<1$. The inclusion $\ell K_z\subset K_{z'}$ follows from
+$16(\kappa+\ell)\le1/C$. Now $d\in \ell K_{z'}$, so the reverse inclusion
+uses $32\ell\le1/C$. Domain constraints hold in each application by the
+same translated-body containments. In particular no estimate of a
+mixed partial derivative was required.
+
+\subsection{An integral bound in all dimensions}\label{sec:integral}
+
+The quantity that controls the number of boxes is the integral of
+reciprocal section volume. It takes account of orientation, which
+coordinate defects can obscure. For example, at the origin in a
+two-dimensional row space, $|2x_1+3x_2|$ has positive second differences
+along both axes and zero second difference along $(3,-2)$.
+
+The proof uses two tilted probability densities. To specify the
+constants in the sampling bound, let
+\[
+ \begin{aligned}
+ L&=2^{D+8}(D+2)!, & k&=(24\,4^D L^2)^{-1}, & \delta&=k^3/(16L),\\
+ Q&=128DL/\beta, & C_*&=(256D^2 Q/\delta)^D .
+ \end{aligned}
+\]
+
+\begin{lemma}[Reciprocal section volume]\label{lem:volume}
+For every normalized prefix in \eqref{eq:smoothing},
+\begin{equation}\label{eq:volume}
+  \int_{P_{1/2}}\frac{dz}{|K_z|}\le C_*(m+3)h^{-D/2}.
+\end{equation}
+Here $|K_z|$ denotes Lebesgue volume.
+\end{lemma}
+
+\begin{proof}
+The section volume is measurable by integration of the defining
+inequalities. We work on the compact layer $a\le A(z)\le2a$ in
+$P_{1/2}$ for a fixed dyadic temperature $a$. Let $P_x,P_y$ be
+the factors of $P$. For each prescribed interior pair of means
+$z=(x,y)$ we construct densities $\mu,\nu$ on the respective factors
+and a tilt $\theta=(\theta_x,\theta_y)$ satisfying
+\begin{equation}\label{eq:densities}
+  \begin{split}
+    G(u)&=\int F(u,v)\,d\nu(v),\qquad H(v)=-\int F(u,v)\,d\mu(u),\\
+    \mu(u)&\propto\exp((\theta_x\cdot u-G(u))/a),\\
+    \nu(v)&\propto\exp((\theta_y\cdot v-H(v))/a).
+  \end{split}
+\end{equation}
+For a fixed opposing law the row tilt uniquely minimizes
+$\log\int_{P_x}\exp((\theta_x\cdot(u-x)-G(u))/a)\,du$. Its Hessian
+is the covariance divided by $a^2$, positive definite by full support,
+and stationarity gives the prescribed mean. The same argument applies
+to the column tilt.
+Coercivity is uniform for means on compact interior sets, since a small
+ball beyond the mean in the tilt direction lies in the domain and $G$
+is bounded. This gives continuity of the response under weak convergence
+of opposing laws and convergence of interior means, since the potentials
+then converge uniformly. To obtain a simultaneous solution, we round
+both responses onto finite nets using continuous partition weights
+supported within twice the mesh. Brouwer's fixed point theorem on the
+product of the two probability simplices gives a fixed point of the
+rounded responses. As the mesh tends to zero, weak compactness gives
+a subsequential limit. This limit satisfies \eqref{eq:densities} with
+the prescribed means, since rounding changes any continuous test by
+at most its modulus of continuity at twice the mesh.
+
+Let $J(\mu,\mu')=\int(\mu-\mu')\log(\mu/\mu')$ be symmetrized relative
+entropy. For solutions at two means with the same temperature, substitution
+gives
+\begin{equation}\label{eq:entropy}
+  (\theta-\theta')\cdot(z-z')=a[J(\mu,\mu')+J(\nu,\nu')].
+\end{equation}
+Indeed, with $I=\int F\,d(\mu-\mu')\,d(\nu-\nu')$, integrating each
+log ratio against the corresponding difference of laws gives
+\[
+ \begin{aligned}
+ aJ(\mu,\mu')&=(\theta_x-\theta_x')\cdot(x-x')-I,\\
+ aJ(\nu,\nu')&=(\theta_y-\theta_y')\cdot(y-y')+I.
+ \end{aligned}
+\]
+The normalizing constants integrate to zero and the interaction terms
+cancel.
+
+Equal means imply equal laws and hence equal tilts by full support.
+Equal tilts in turn imply equal laws and equal means. The same compactness
+argument as for existence gives continuity of the tilts, densities and
+positive definite block covariance
+$\Sigma_z=\operatorname{diag}(\Cov\mu,\Cov\nu)$
+on compact interior sets.
+
+\smallskip
+\noindent\emph{Directional moments.}
+For either density, write $W$ for its negative log shifted to minimum
+zero. It is convex. With $B=\{W\le1\}$ the set $\{W\le s\}$ for $s\ge1$
+is contained in the expansion of $B$ by $s$ about a minimizer.
+The integral of $e^{-W}$ is between $|B|/3$ and $L|B|$, and
+$\mathbb E W\le L$. For a linear functional centered at the mean, denoted
+by $Z$, let $M_B=\max_B |Z|$. On $\{W\le s\}$ one has $|Z|\le 2s M_B$
+for $s\ge1$, so $\mathbb E Z^2\le L M_B^2$. Indeed all upper bounds
+follow by summing shells $n\le W<n+1$ and using
+$\sum_{n\ge0}(n+1)^j 2^{-n}\le j!\,2^{j+1}$ for $j\le D+2$ by the
+binomial series, with prefactor at most 12 for the second moment.
+A copy of $B$ shrunk by $1/4$ toward a maximizer of $|Z|$ has
+$|Z|\ge M_B/2$ and probability at least $4^{-D}/(3L)$.
+Since $\mathbb E Z_+=\mathbb E(-Z)_+$,
+$\mathbb E Z_+\ge M_B/(12\,4^D L)\ge2k\sqrt{\mathbb E Z^2}$.
+Splitting at $k\sqrt{\mathbb E Z^2}$ and applying Cauchy--Schwarz gives
+\begin{equation}\label{eq:moments}
+  \Pr\{Z\ge k\sqrt{\mathbb E Z^2}\}\ge k^2
+\end{equation}
+in every nonconstant direction with either sign.
+
+\smallskip
+\noindent\emph{Tilt range and section volume.}
+For the row law we have the identity
+\[
+ a\,\mathbb E W=
+ \biggl(\int G\,d\mu-G(x)\biggr)+
+ \bigl(G(x)-\inf_u[G(u)-\theta_x\cdot(u-x)]\bigr).
+\]
+Both terms are nonnegative by Jensen's inequality and the definition
+of the infimum. The bound on $\mathbb E W$ therefore gives
+$G(x)-\inf_u(G(u)-\theta_x\cdot(u-x))\le La$ and
+$\int G\,d\mu-G(x)\le La$. Likewise for $H,y$. Adding the Jensen errors
+yields
+\begin{equation}\label{eq:jensen}
+  \int F(u,y)\,d\mu(u)-\int F(x,v)\,d\nu(v)\le2La.
+\end{equation}
+Each integral differs from $F(x,y)$ by at most $2La$ by the slice signs.
+In particular $G(u)\le F(u,y)$ and $G(x)\ge F(x,y)-2La$, so
+$\theta_x\cdot(u-x)\le F(u,y)-F(x,y)+3La$. At distance $\beta h/4$
+in any direction \eqref{eq:local} and~\eqref{eq:slopes} bound the difference of field values by
+$32a\beta/4$. The column argument gives the same estimate, whence
+$|\theta|\le Qa/h$ on the layer.
+
+The nonnegative deviation of $F(\cdot,y)$ from its tangent at $x$ has
+$\mu$-expectation at most $2La$ by \eqref{eq:jensen}. The closed convex sublevel of
+height $8La/k^2$ has complement of probability at most $k^2/4$.
+By \eqref{eq:moments} its support in every direction from $x$ is at least $k$ times
+the directional standard deviation. Separation implies that it contains
+$x+k(\Cov\mu)^{1/2}B_p$. The same holds for the negated
+column slice. Opposite deviations average to the central defects.
+On $k\Sigma_z^{1/2}B_D$ the sum of the two defects is therefore
+at most $16La/k^2$. Scaling by $k^2/(16L)$ and using convexity,
+$G_z(0)=0$ and $a\le A(z)$ gives
+\begin{equation}\label{eq:covariance}
+  K_z\supset\delta\Sigma_z^{1/2}B_D,\qquad
+  |K_z|\ge(\delta/D)^D\sqrt{\det\Sigma_z}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Integration over a layer.}
+A sufficiently fine grid partitions the layer into disjoint Borel
+portions. On each portion let $S$ be the positive square root of
+the covariance at one reference mean. All covariances on this portion
+lie between $S^2/2$ and $2S^2$ and $|S^{-1}(z-z')|\le1$ for every pair
+there. This follows by compactness and continuity. For any row direction
+$c$, Cauchy--Schwarz and $(s-t)\log(s/t)\ge2(s-t)^2/(s+t)$ give
+\[
+  |c\cdot(x-x')|^2\le \tfrac12 J(\mu,\mu')
+  \left[c^\top(\Cov\mu+\Cov\mu')c
+  +(c\cdot(x-x'))^2/2\right].
+\]
+The test is centered at the midpoint of the means. The bracket is at
+most $5c^\top S_x^2 c$ for the row block $S_x$. Maximizing the ratio
+and doing the same for columns proves from \eqref{eq:entropy}
+\[
+  (\theta-\theta')\cdot(z-z')\ge(a/4)|S^{-1}(z-z')|^2.
+\]
+The inverse from $S\theta$ to $S^{-1}z$ is therefore $4/a$-Lipschitz.
+A map of Lipschitz constant $L'$ on a subset of Euclidean space increases
+volume by at most $(2D L')^D$, by cube covers and their diameters.
+For a layer portion $E$ this gives
+\[
+ \frac{|E|}{\det S}=|S^{-1}E|
+ \le (8D/a)^D\,\det S\,|\theta(E)|.
+\]
+Both linear changes of coordinates contribute a determinant. Thus
+\[
+  \int_E\frac{dz}{\det\Sigma_z}
+  \le 2^D |E|/(\det S)^2\le (16D/a)^D |\theta(E)|.
+\]
+Images are measurable since the continuous injection on the compact
+layer is a homeomorphism onto its image. They are disjoint and lie in
+the ball of radius $Qa/h$. Thus the layer integral of $1/\det\Sigma_z$
+is at most $(32 D Q/h)^D$. In particular, the
+factor $a$ in the tilt radius has canceled the inverse power of $a$
+in the volume estimate. Cauchy--Schwarz with $|P|\le 2^D$ and \eqref{eq:covariance}
+now gives
+\[
+ \int_{\{a\le A\le 2a\}\cap P_{1/2}}\frac{dz}{|K_z|}
+ \le (D/\delta)^D 2^{D/2}(32 D Q/h)^{D/2}
+ \le C_* h^{-D/2}.
+\]
+The range $2h\le A\le4$ requires at most $m+3$ dyadic layers.
+Summing over them proves \eqref{eq:volume}.
+\end{proof}
+
+\section{Predictable covers and accumulated interpolation error}\label{sec:cover}
+
+The cover on round $i$ depends on estimates through round $i-1$.
+Its interpolant contributes to every target and remains in the sum
+even when the cover changes. A potential for each fixed target and
+terminal prefix bounds the resulting total error.
+
+\subsection{The cost of repeated interpolation}\label{sec:potential}
+
+For fixed $z\in\Omega$ let $K_{i-1,z}$ refer to $F_{i-1}$ at its own
+threshold $A_{i-1}(z)$. Define
+\[
+  J_i(z)=\max_{e\in K_{i-1,z}/2} G_z^{g_i}(e),\quad
+  c_g=(64\,4^D L)^{-1},\quad B_g=16D^2/(\beta c_g).
+\]
+For every prefix $t$ with $Th\ge1$,
+\begin{equation}\label{eq:bias}
+  T^{-1}\sum_{i\le t} J_i(z)\le 2 B_g m A_t(z).
+\end{equation}
+The two slice slope bounds give $A_i(z)-A_{i-1}(z)\ge-2h/T$.
+Thus $W=A_t(z)+2ht/T$ satisfies $A_{i-1}(z)\le W\le2A_t(z)$
+for every $i\le t$. On the common domain
+$D_z=\{e:z\pm e\in P\}$ consider
+\[
+  Z_i=\int_{D_z}\exp(-G_z^{F_i}(e)/W)\,de .
+\]
+Let $K=K_z^{F_{i-1}}(W)$, containing $K_{i-1,z}$. Sublevel scaling as
+above gives $Z_{i-1}\le L|K|$. If $J_i>0$, a maximizer $e_*$ for
+$J_i$ lies in $K/2$ and is interior to $D_z$. A subgradient $c$ of
+$G_z^{g_i}$ there satisfies $c\cdot e_*\ge J_i$ since the defect
+vanishes at zero. Put $K^+=K\cap\{e:c\cdot e\ge0\}$. On the translate
+$e_*+K^+/4$, the defect is at least $J_i$ by the supporting inequality.
+The translate lies in $3K/4$ and has volume $4^{-D}|K|/2$.
+On this set the old integrand is at least $1/3$. Every single defect is at
+most one and $TW\ge1$, so $1-e^{-s}\ge s/2$ for $0\le s\le1$ gives
+\[
+  \frac{Z_{i-1}-Z_i}{Z_{i-1}}
+  \ge \frac{J_i}{12\,4^D L\,TW}\ge \frac{c_g J_i}{TW}.
+\]
+When $J_i=0$ the inequality follows from monotonicity.
+In the final integral the ball of radius $\beta h$ has integrand at
+least $1/3$. The initial domain lies in $[-2,2]^D$. Consequently
+$\log(Z_0/Z_t)\le\log 3+D\log(4D/(\beta h))\le16D^2m/\beta$.
+Since $(Z_{i-1}-Z_i)/Z_{i-1}\le\log Z_{i-1}-\log Z_i$,
+\[
+ \frac1T\sum_{i\le t} J_i(z)
+ \le\frac{W}{c_g}\log(Z_0/Z_t)\le 2B_g m A_t(z).
+\]
+The same $W$ is used in every term of this calculation. The policy
+never needs its terminal value.
+
+The restriction to half the section is necessary for this volume
+argument. On $[-1,1]$ the even convex function
+$G(u)=(1-n(1-|u|))_+$ for $n\ge4$ is its own midpoint defect at zero.
+Its maximum is one, but the fraction of the interval on which it is
+positive is only $1/n$, and $G(3/4)=0$. A maximizer on a full section
+therefore need not provide an interior region of comparable height.
+
+\subsection{Recovering directions from past estimates}\label{sec:basis}
+
+The target grid $\mathcal Z$ is the product of the lattices of mesh
+$s=\beta h/(64D)$ intersected with the factors of $\Omega$. A table on
+it is extended to $P$ by the nearest point separately in the two grids,
+breaking ties by a fixed order. The distance is at most $2\beta h$
+by radial projection and rounding toward zero. For the current round, suppose the
+previous extended table $H$ satisfies \eqref{eq:accuracy} for $F=F_{i-1}$.
+The construction uses only $H$, including $\widehat A=P_H$.
+
+For each target $z$ the controller enumerates lattice vectors $e$ of
+mesh $s$ separately in the two player subspaces, subject to
+$z\pm e\in P$. It retains a vector if
+\begin{equation}\label{eq:tests}
+  \widehat A(z\pm e)\le128 C\widehat A(z),\qquad
+  G_z^H(e)\le256 C\widehat A(z).
+\end{equation}
+The first test prevents endpoint errors from hiding large defects.
+All lattice vectors in one quarter of the appropriate central section
+of $K_z$ pass. Indeed \eqref{eq:growth} bounds each endpoint weight by $C A(z)$,
+so \eqref{eq:accuracy} and~\eqref{eq:proxy} bound the two left sides by $2CA(z)$ and
+$[1+\eta(C+1)]A(z)$ respectively. These are below the corresponding
+thresholds. Conversely any retained endpoint has
+$A(z\pm e)\le8192 C A(z)$ by \eqref{eq:proxy}.
+By \eqref{eq:accuracy} and~\eqref{eq:tests} its true central defect is at most
+\[
+ [512C+\eta(8192C+1)]A(z)\le2^{16}C A(z).
+\]
+Convex scaling puts each retained vector in $2^{16} C K_z$.
+
+On each side the algorithm starts with any basis of retained columns,
+found by elimination. It replaces a single column by a retained vector
+whenever doing so more than doubles the absolute determinant, until no
+such replacement exists. The final pair of matrices defines a block
+diagonal matrix $B_z$. The box
+$L_z=B_z[-1,1]^D$ satisfies
+\begin{equation}\label{eq:basis}
+  K_z/16\subset L_z\subset U_0 K_z,\qquad
+  U_0=D\,2^{16} C .
+\end{equation}
+Indeed one eighth of each central section lies in the convex hull of
+retained vectors. All lattice corners bracketing any such vector are
+within $\beta h/64$ of it, and hence in one quarter of the section by
+the included ball and convexity. This proves full rank. By Cramer's
+rule every retained vector has coordinates of magnitude at most two
+in the final basis, giving the factor $1/16$.
+The outer bound follows by summing at most $D$ signed scaled columns.
+No oracle for the true sections or for \eqref{eq:densities} is needed.
+
+\subsection{Covering and sampling}\label{sec:sample}
+
+The contraction and packing scales are
+\[
+  \lambda=\frac{\eta \ell}{2^{16} B_g m},\qquad
+  \nu=\frac{\lambda \ell}{4U_0},\qquad \tau=\frac{\nu \ell^2}{32}.
+\]
+The controller scans the target grid in a fixed order. Whenever a target
+$w$ is outside all earlier boxes $u+\nu L_u$, it becomes a new center
+with box $w+\nu L_w$. Every grid point is assigned to the first containing box.
+If $z=w+\nu B_w u$ with $u\in[-1,1]^D$, the weight assigned to
+corner $w+\nu B_w\sigma$ for $\sigma\in\{-1,1\}^D$ is
+\[
+  p_{z,\sigma}=\prod_{k=1}^D \frac{1+\sigma_k u_k}{2}.
+\]
+These weights form a product law with mean $z$. For target
+$z$ assigned to $w$, $z-w\in \nu U_0 K_w\subset\kappa K_w$ and so
+by \eqref{eq:neighbors} all corners differ from $z$ by vectors in
+$2\nu U_0 K_w\subset\lambda K_z$. The boxes lie in $P$. For the
+current $g_i$ the interpolation error at $z$ is at most
+$32\lambda J_i(z)$ by Section~\ref{sec:interpolation} applied to the half section at
+relative scale $2\lambda$. The proof there uses only the two coordinate
+sections of the symmetric convex body, so applies to a dilation as well.
+It follows from \eqref{eq:bias} that on any prefix for which all preceding tables
+were accurate, the sum of these errors divided by $T$ is at most
+\begin{equation}\label{eq:interpolation}
+  64\lambda B_g m A_t(z)\le\eta A_t(z)/128 .
+\end{equation}
+
+The sets $w+\tau K_w$ for selected centers are disjoint. If one point
+belongs to two such sets, applying \eqref{eq:neighbors} from each
+center to that point compares the two sections within a factor
+$\ell^{-2}$. The later center would be within
+$2\tau \ell^{-2} K_w\subset\nu L_w$ of the earlier one by \eqref{eq:basis}.
+Each set lies in $P_{1/2}$ and by \eqref{eq:neighbors} contributes at least
+$(\tau \ell)^D$ to \eqref{eq:volume}. A deterministic cap on corner labels, with
+duplicates counted, is thus
+\begin{equation}\label{eq:cap}
+  M=\left\lceil 2^D(\tau \ell)^{-D} C_*(m+3) h^{-D/2}
+  \right\rceil.
+\end{equation}
+In particular $M=O_D(m^{D+1}h^{-D/2})$. Only the sampled measurement
+count needs this bound. The full grid is stored for computation.
+
+On each round, with probability $h$, the controller selects a uniform
+corner label among the $N\le M$ current labels. The play is its corner point plus
+fresh noise $U$ from \eqref{eq:smoothing}. If this label has interpolation weight $p_z$
+for target $z$ (zero when unused), the update of its running table is
+\begin{equation}\label{eq:update}
+  \frac1T\,p_z\frac{N}{h} f_i(X_i,Y_i).
+\end{equation}
+Every entry receives its update from this same payment. The table
+starts at zero and stays unchanged on nonmeasurement rounds.
+If $I_{i,z}$ denotes the update before division by $T$, and $p_{za}$ is
+the preassigned weight on label $a$ at corner $c_a$, then
+\[
+ \mathbb E_i I_{i,z}=\sum_{a=1}^N p_{za} g_i(c_a),\qquad
+ \mathbb E_i I_{i,z}^2\le(M/h)\mathbb E_i I_{i,z}\le M/h.
+\]
+The first expression is precisely the interpolant of $g_i$. Even
+coincident corners correspond to distinct label events.
+Nonnegativity, range $[0,M/h]$ and mean at most one imply \eqref{eq:tail} for the
+centered increments with $B=M/h$. A lack of a basis, an invalid box,
+a nonpositive estimated scale or a cap violation causes a stop before
+the current draw, followed by arbitrary plays. For concentration
+we set all subsequent increments and corresponding means to zero.
+
+The confidence parameter and sampling condition are
+\begin{equation}\label{eq:budget}
+  w=\left\lceil\log_2\bigl(64(D+1)(T+1)^5(8/s)^D\bigr)\right\rceil,
+  \qquad T h^3\ge256\eta^{-2} M w .
+\end{equation}
+The grid has at most $(8/s)^D$ points. Formula \eqref{eq:tail} with
+$\gamma=\eta h/4$ gives simultaneous normalized martingale error
+$\le\eta h/4$ except with probability at most $(T+1)^{-2}$, with
+room for the bounded processes below. Conditional laws in this argument
+include the current field before the sampling coins. There is no union
+bound over the sequence of choices of bases.
+
+On this event \eqref{eq:accuracy} follows by induction. The initial
+table is exact. Accuracy at the preceding prefixes guarantees
+\eqref{eq:tests}--\eqref{eq:cap}, so the current draw can be made.
+On the grid the new absolute error is bounded by
+$\eta h/4+\eta A_t(z)/128$ by \eqref{eq:interpolation} and concentration. At a point of
+$P$, the nearest grid weight is at most eight times the weight there
+by \eqref{eq:local}, and the difference of true values is at most $32\beta A_t$
+by the grid distance and \eqref{eq:local}--\eqref{eq:slopes}.
+Since $A_t\ge2h$, the three costs in units of the local $A_t$ sum to at most
+$\eta/8+8\eta/128+32\beta<\eta$. This proves the induction, excludes the
+first stop and establishes \eqref{eq:accuracy} for every prefix. In particular fresh
+measurements are never retroactively applied to missed fields.
+
+\section{Controlling the cumulative payment}\label{sec:play}
+
+When the dimensions of the two players are very different, the cost of
+learning over the lists in Section~\ref{sec:tree} can exceed the budget
+in \eqref{eq:cap}. The same smoothing used to compare values supplies
+a bounded score for one projected gradient update on each exploitation
+round.
+
+Write $W_t=T v_\Omega(F_t)$. Its increments lie in $[0,1]$. The sign
+decision compares $S_{t-1}$ with $T$ times the lower pure order of the
+current estimated table. In high mode after prefix $j$, the column
+center is frozen at the $y_H^-$ of \eqref{eq:frozen}, denoted by $v$. The variable
+row center $u_i$ is initialized at zero at each new interval. In low
+mode the analogous row center is frozen at $x_H^-$, and the column
+minimizes the complement. At each step the intended pair of centers
+is denoted by $z_i$. On exploitation the actual move is $z_i+U$.
+
+For high mode let $c_i(u)=g_i(u,v)$. The vector for projected descent is
+\begin{equation}\label{eq:score}
+  d_i=\frac{\mathbf 1_{\mathrm{exploit}}}{\pi_i h}\,
+  f_i(X_i,Y_i)\operatorname{sign}(U_x),
+\end{equation}
+where $\pi_i$ is the exploitation probability, ordinarily $1-h$ and
+always at least $1/2$. On measurement rounds $d_i=0$.
+In low mode the analogous formula uses $1-f_i$ and $U_y$, with $c_i$
+the corresponding smoothed complement. The update projects $u_i-\alpha d_i$ onto
+the appropriate ball of radius $1-b$, with $\alpha=h/\sqrt T$.
+Integration by parts in one coordinate of the truncated Laplace law
+shows
+\begin{equation}\label{eq:score-bias}
+  |\mathbb E_i d_i-\nabla c_i(u_i)|_\infty
+  \le e^{-R}/(h(1-e^{-R}))\le 2e^{-R}/h .
+\end{equation}
+Indeed, the one-dimensional density on $[-Rh,Rh]$ is
+$k_h(u)=e^{-|u|/h}/(2h(1-e^{-R}))$. Its negative logarithmic
+derivative on each open half interval is $\operatorname{sign}(u)/h$.
+The boundary terms at zero cancel. The remaining term is $k_h(Rh)$
+times the difference of two endpoint payoffs. These endpoint values
+enter only the bias analysis. The only feedback used in
+\eqref{eq:score} is the actual payment on that draw.
+
+The squared projection inequality gives on every
+interval of one mode starting at its reset, for every fixed comparator
+$u$ in that ball,
+\[
+  \sum_i d_i\cdot(u_i-u)
+  \le \frac{1}{2\alpha}+\frac{\alpha}{2}\sum_i |d_i|^2
+  \le (1/2+2D)\sqrt T/h .
+\]
+Concentration of each coordinate of $d_i$ and of $d_i\cdot u_i$ about
+their conditional means holds simultaneously on all prefixes. For
+each mode the processes are extended by zeros in the other mode.
+Centered increments are bounded by $4/h$ for coordinates and
+$4\sqrt D/h$ for the dot product. The actual payment about its mean has
+bound one. The bounded-increment estimate in Section~\ref{sec:tools} and \eqref{eq:budget},
+together with the table estimate in Section~\ref{sec:cover}, give total failure
+probability at most
+\[
+  2T(8/s)^D e^{-2w}+2T(D+3)e^{-w}\le 2(T+1)^{-2}.
+\]
+Prefix differences, \eqref{eq:score-bias} and convexity bound regret on
+each such interval by
+\begin{equation}\label{eq:play}
+  B_{\mathrm{play}}=(1/2+2D)\sqrt T/h+
+  16\sqrt{2DTw}/h+4\sqrt D\,T e^{-R}/h .
+\end{equation}
+The vector and dot-product bounds are simultaneous in $u$, so the best
+response may be chosen in hindsight. The interval payment sum differs
+from the sum of intended $g_i(z_i)$ by at most
+$2\sqrt{2Tw}+\sum_i(1-\pi_i)$, including every off-center measurement.
+
+In high mode \eqref{eq:frozen} implies for the interval $(j,t]$
+\[
+  W_t\ge \min_x\sum_{i\le t}g_i(x,v)
+  \ge W_j-16rhT+\min_x\sum_{j<i\le t}g_i(x,v).
+\]
+The payments on the interval are at most this last minimum plus \eqref{eq:play}
+and the payment error. In low mode the frozen row $u$ satisfies
+\[
+ W_t\le\max_y\sum_{i\le t}g_i(u,y)
+ \le W_j+16rhT+\max_y\sum_{j<i\le t}g_i(u,y).
+\]
+Regret for the complement bounds the shortfall from this last maximum.
+The sign estimation error is at most $8rhT$ by \eqref{eq:cross}.
+The last interval argument and \eqref{eq:transfer} therefore bound the discrepancy by
+\begin{equation}\label{eq:payment}
+  1+24rhT+B_{\mathrm{play}}+2\sqrt{2Tw}
+  +\sum_{i\le T}(1-\pi_i)+bT .
+\end{equation}
+This holds through any prefix, using the horizon in the error terms.
+At $\pi_i=1-h$, \eqref{eq:budget} and $D\ge2$ imply $Th^4\ge w$ because
+$M\ge h^{-D/2}$. Thus \eqref{eq:play} is $O_D(hT)$ and \eqref{eq:payment} is $O_D(mhT)$.
+
+The finest feasible even $m$ satisfying the margin and \eqref{eq:budget} gives
+\begin{equation}\label{eq:bandwidth}
+  T^{-2/(D+6)}\le h
+  \le C_D\left(\frac{\log^{D+2}(eT)}{T}\right)^{2/(D+6)} .
+\end{equation}
+Indeed \eqref{eq:budget} forces the lower inequality. Conversely $m=O_D(\log(eT))$
+and $w=O_D(\log(eT))$ at the proposed scale, so substituting \eqref{eq:cap}
+shows that $T h^{D/2+3}\ge C'_D\log^{D+2}(eT)$ suffices. Rounding
+up the bandwidth costs at most a factor four. For the bounded initial
+range with no admissible choice the trivial bound suffices. Failure costs
+at most $T$. This proves the fixed-horizon upper bound in Theorem~\ref{thm:main}.
+
+\subsection{An anytime policy}\label{sec:anytime}
+
+Values of successive blocks need not add. For example, take $n$
+copies of $(1+x)/2$ followed by $n$ copies of $(1-x)/2$. Each block
+has value zero, whereas their sum has value $n$. A policy that pays
+both block minima incurs absolute regret $n$ for the aggregate game.
+
+To preserve information across epochs, each dyadic horizon $H=2^j$
+has its own measurement table with parameters \eqref{eq:budget} and~\eqref{eq:bandwidth} at $T=H$,
+including its own smoothing bandwidth $h_H$. Each feasible table runs at the calendar times
+\[
+  \lfloor H h_H\rfloor<i\le H .
+\]
+Earlier games in this table are set to zero. This costs at most $Hh_H$
+in every unnormalized comparison of a true prefix to its truncated one.
+Only finitely many copies are active at time $i$, since activation
+implies $H^\rho<i$. A single draw assigns disjoint events of
+probabilities $h_H$ to the active tables and the remaining probability
+to exploitation. If the sum of the $h_H$ exceeds $1/2$, the controller
+skips all measurements on that round.
+This exception occurs only at bounded times depending on $D$, since
+\eqref{eq:bandwidth} is summable on dyadic horizons. It affects only bounded horizons
+as well, by the activation inequality. We charge these horizons their
+full length. When the governing table is missing, exploitation plays
+the origin. A stopped table retains its assigned probability, with
+arbitrary play on its event.
+
+On $H/2<i\le H$ the table of horizon $H$ governs the sign and
+exploitation, with a forced mode reset at the left endpoint. Since
+$h_H\le1/4$, sampling for a feasible horizon begins before this epoch.
+For the analysis,
+the benchmark on this epoch is the smoothed value with the omitted
+initial fields set to zero. Its discrepancy from the original value at
+either endpoint or any intermediate time is at most $(b_H+h_H)H$ by
+\eqref{eq:transfer} and the deletion bound. Both endpoint errors enter the comparison.
+The other tables affect only the probability in \eqref{eq:score} and the cumulative
+measurement cost. Marginally each table still has exactly its prescribed
+one-point measurement law, and no independence between tables is needed.
+In particular the decision of which mode to use never conditions on the
+current assignment coin.
+
+More precisely, let $a=H/2$, let $W_t^H$ denote this truncated smoothed
+benchmark, and put $\epsilon_H=(b_H+h_H)H$. Write $R_H$ for the
+right side of \eqref{eq:payment} at $T=H$ without $bT$, summing measurement
+probabilities only on $(a,H]$. On the governing table's success event,
+the reset form of the last interval argument yields, for $a<t\le H$,
+\[
+ |S_t-V_t|\le |S_a-W_a^H|+R_H+\epsilon_H
+            \le |S_a-V_a|+R_H+2\epsilon_H .
+\]
+Here $S_t$ is the full cumulative payment. On failure the increase in
+the absolute discrepancy is at most $H$, so the expected failure costs
+are summable without any independence assumption across epochs.
+
+On this epoch the total measurement
+probability per round is at most $\sum_{K\ge H}h_K$ over dyadic $K$,
+which by \eqref{eq:bandwidth} is $O_D(H^{\rho-1}\log^{2(D+2)/(D+6)}(eH))$.
+Summing the resulting geometric bounds proves the same exponent at
+each deterministic horizon, without prior knowledge of the horizon or variation.
+
+\subsection{Computational model}\label{sec:complexity}
+
+In the exact-feedback model a real arithmetic operation, comparison,
+square root, logarithm, exponential and uniform real draw have unit
+cost. The truncated Laplace draws use inverse distribution functions.
+The numerical constants in the feasibility test are rational for even
+$m$. They can be computed before enumerating any grid, with bit lengths
+polynomial in $D$ and $\log(eT)$ for $m\le\log_2 T$. The test can use
+the next larger integer inside the binary logarithm. If no bandwidth
+passes, the controller plays the origin.
+
+For a feasible choice put $N_0=(8/s)^D$. Both the number of grid points
+and the number of candidate displacements per target per side are at
+most $N_0$, by enumeration in $[-2,2]$ in each coordinate. Crucially,
+\[
+  N_0=(512D/\beta)^D h^{-D}\le C_*^2 h^{-D}\le T^2
+\]
+by \eqref{eq:cap} and~\eqref{eq:budget}, and $2^D\le N_0$. On a side of dimension $d$, a nonzero
+initial determinant is at least $s^d$ by integrality on the lattice.
+It never exceeds $2^d$ by the column lengths. Thus at most
+$1+d\log_2(2/s)$ full replacement scans suffice. Each scan can test
+all coordinates by linear algebra in $O(D^3 N_0)$ operations.
+Computing the tests \eqref{eq:tests} by brute force nearest-point search for every
+candidate at every target costs $O(D N_0^3)$ operations. Assignment,
+forming corner lists, checking membership, scanning the two pure orders
+and updating all weights can likewise be done by polynomially many
+scans. For example $O(D^5 N_0^4(1+\log(2/s)))$ operations and storage
+per round suffice after the parameter test, including rebuilding the
+cover. Only the table and the current controller state need persist.
+Tie breaking by enumeration gives Borel kernels. The anytime version
+can enumerate dyadic $H\le i^{1/\rho}\le i^{4/3}$ and possible
+$m\le\log_2 H$, so the total is polynomial in $i,D$ too. The uniform
+operation bound uses the trivial policy at infeasible horizons. The constants in the
+regret bound can be very large even for moderate $D$. This operation
+count provides no finite-bit guarantee for arbitrary real feedback.
+
+\section{An oblivious lower bound}\label{sec:lower}
+
+A region can be costly to visit on an early round even when the
+continuation could make its payoff decisive. We use the smooth
+experiment of Wu and Peng~\cite[Theorem~3]{wu-peng} and give the full
+argument, including the constants. The randomness below is part of the
+fields drawn before play. Every observed payment is exact.
+
+\subsection{The observation law and the packing}
+
+For uniform $U$ on $[0,1]$ define $b_s(U)=U+sU(1-U)$,
+$0\le s\le1/2$. Its law $\nu_s$ has mean $1/2+s/6$ and density
+\[
+  p_s(w)=((1+s)^2-4sw)^{-1/2},\qquad 0\le w\le1 .
+\]
+The change of variables is increasing and the density lies in $[2/3,2]$.
+At fixed $w$ the inverse satisfies $|\partial_s U|\le1/2$.
+Differentiating $-\log(1+s(1-2U))$ gives
+$|\partial_s\log p_s|\le3$ and $|\partial_s p_s|\le6$.
+The inequality $\log u\le u-1$ thus gives
+\begin{equation}\label{eq:channel}
+  \mathrm{KL}(\nu_s\Vert\nu_{s'})
+  \le \int (p_s-p_{s'})^2/p_{s'}\le54(s-s')^2.
+\end{equation}
+
+For $T\ge2$ let $n=\lfloor T/2\rfloor$, $m'=T-n$.
+A maximal $2r_0$-separated set $z_1,\ldots,z_M$ in the joint ball of
+radius $1/8$ about $(e_1/2,0)$, with $0<r_0\le1/16$, gives
+$M\ge(16r_0)^{-D}$ by covering and volume. The open radius-$r_0$ balls
+$A_i$ are disjoint and inside the action domain with $|x|\ge1/4$.
+Let $\alpha_0=1/4096$ and
+\[
+  h_0(z)=|x|^2(1-|y|^2/4),\qquad
+  h_i(z)=h_0(z)+\alpha_0 r_0^2(1-|z-z_i|^2/r_0^2)_+^3 .
+\]
+The base Hessian blocks are $2(1-|y|^2/4)I,-|x|^2 I/2,-xy^\top$.
+On each support the first two have signed margins at least $3/2$ and
+$1/32$. The added Hessian inside, with $w=(z-z_i)/r_0$, is
+$\alpha_0[-6(1-|w|^2)^2 I+24(1-|w|^2)ww^\top]$. It vanishes at the
+join and has norm at most $30\alpha_0<1/32$. Thus each $h_i$ is
+convex-concave. The base gradient is
+\[
+ \nabla h_0(x,y)=\bigl(2(1-|y|^2/4)x,\,-|x|^2 y/2\bigr).
+\]
+The base gradient and Hessian norms are at most three, and the bump
+gradient has norm at most $6\alpha_0 r_0$. We have $0\le h_i\le2$
+everywhere and $h_0\ge3/64$ on the supports.
+
+\subsection{A costly prefix and two continuations}
+
+The first $n$ fields are $b_{h_j(z)/8}(U_t)$, with independent uniforms
+drawn before play and $j=0$ or a fixed $i$. The derivative multiplier
+on $h_j$ is at most $1/32$, giving the promised Lipschitz and smoothness
+bounds. Write $B$ for a policy's worst expected discrepancy on
+deterministic oblivious smooth games. Let $B_0$ be its expected
+discrepancy in the null prefix $j=0$ followed by constants $1/2$.
+This stop experiment has common saddle $(0,0)$, and every realized
+excess over its saddle payment is nonnegative. Consequently
+\[
+  B_0=\frac1{48}\mathbb E_0\sum_{t\le n}h_0(X_t,Y_t)
+  \ge\frac1{1024}\sum_i \mathbb E_0\#\{t\le n:(X_t,Y_t)\in A_i\}.
+\]
+Some fixed $i$ has null expected visit count at most $1024 B_0/M$.
+The two test experiments now use $j=0,i$ and the same suffix
+\[
+  f_t(z)=1/2-\frac{n}{48m'}\nabla h_0(z_i)\cdot z.
+\]
+Its slope is at most $3/48$ and $|z|\le\sqrt2$. The index depends on
+the policy's null law only. The prefix actions cannot anticipate the
+suffix. Let $Q_0,Q_i$ be the laws of the policy seed,
+actions and payments, excluding the unobserved fields. The suffix
+kernels agree at common histories. The prefix parameters
+differ by at most $\alpha_0 r_0^2/8$ on $A_i$ and zero elsewhere.
+By \eqref{eq:channel} and the conditional chain rule,
+\begin{equation}\label{eq:information}
+  \mathrm{KL}(Q_0\Vert Q_i)
+  \le864\alpha_0^2 r_0^4 B_0/M .
+\end{equation}
+
+For $j=0,i$ the expected aggregate is
+\[
+ \overline F_j(z)=T/2+\frac{n}{48}
+       \bigl(h_j(z)-\nabla h_0(z_i)\cdot z\bigr).
+\]
+The bump has zero derivative at its center, so both gradients vanish
+at $z_i$. The slice signs make $z_i$ a saddle for both games, and the
+values differ by $\Delta=n\alpha_0 r_0^2/48$. For either experiment
+the supremum norm of the difference between the realized aggregate
+and its expectation is bounded by
+\[
+  \left|\sum_{t\le n}(U_t-1/2)\right|
+  +\tfrac14\left|\sum_{t\le n}(U_t(1-U_t)-1/6)\right|
+\]
+whose expectation is at most $\sqrt T$ by independence and the range
+bounds. The realized value incurs at most the same expected deviation.
+Since $S_T$ is observable, we can integrate
+its two absolute distances to $v(\overline F_0)$ and $v(\overline F_i)$
+over the common part of the laws. Their sum is at least $\Delta$
+pointwise. The triangle inequality therefore gives
+\begin{equation}\label{eq:testing}
+  2B+2\sqrt T\ge \Delta(1-\TV(Q_0,Q_i)).
+\end{equation}
+Here $\TV\le\sqrt{\mathrm{KL}}$ follows by factoring
+the density difference into the sum and difference of square roots
+and using $-\log u\ge1-u$.
+
+For $r_0=T^{-1/(D+6)}/32$ put $d_0=\alpha_0/(144\cdot1024)$.
+Then $\Delta\ge d_0 T^\rho$. If $B<d_0 T^\rho/8$ then
+$B_0\le B<\alpha_0 T r_0^2/1152$ and \eqref{eq:information} is at most
+\[
+  (864/1152)\alpha_0^3\,16^D/32^{D+6}<1/16 .
+\]
+For $T\ge T_0=(8/d_0)^4$, $2\sqrt T\le d_0T^\rho/4$ since
+$\rho\ge3/4$, contradicting \eqref{eq:testing}. For smaller horizons, a fair sign
+in the first field $1/2\pm x_1/4$ and constants thereafter give expected
+absolute discrepancy $1/4$. Thus $c=\min(d_0/8,1/(4T_0))$ suffices.
+Averaging over the pre-drawn fields justifies the deterministic
+oblivious worst case at every step. This completes the proof of Theorem~\ref{thm:main}.
+
+\subsection{Nonsmooth prefixes and the limits of a cell count}
+
+Replacing every prefix shape, including
+the null, by $h_j(z)+(-x_1)_+/4$ gives a common fold on the hyperplane
+$x_1=0$. It preserves the signs, range bound of two, nonnegative stop
+cost and all shape differences. It is zero in a neighborhood of every
+selected center, so the suffix gradients and the separations in \eqref{eq:testing}
+are unchanged. For $0<U_t<1$ the realized multiplier $U_t(1-U_t)/8$
+is positive, so the fold is present. The same lower exponent thus holds with actual nonsmooth
+prefixes, in addition to the smooth subclass result.
+
+It is useful to compare this experiment with the crease in Section~\ref{sec:tree}.
+For a null and a single bump of signal height at most $h$, suppose
+each visit to one of $M$ disjoint supports costs at least a positive
+constant in expected excess payment under the null. A null budget of
+order $Th$ permits only $O(Th/M)$ expected visits to some fixed
+support. For a channel satisfying
+$\mathrm{KL}(\nu_s\Vert\nu_{s'})\le C|s-s'|^2$ as in \eqref{eq:channel}, the
+chain rule then bounds the information for that alternative by
+$O(Th^3/M)$. The quadratic condition matters. For instance, the
+densities $\widetilde p_s(w)=1/2+\mathbf 1_{[s,s+1/2]}(w)$ on $[0,1]$ lie
+between $1/2$ and $3/2$, yet for $0\le s<s+h\le1/2$ the two strips
+of width $h$ give $\mathrm{KL}(\widetilde p_s\Vert\widetilde p_{s+h})=h\log 3$.
+
+The two powers of $T$ in Theorems~\ref{thm:main} and~\ref{thm:tree} correspond to taking $M$
+of order $h^{-D/2}$ and $h^{1-D}$, respectively. A crease can meet
+the latter number of cells without allowing independent bumps.
+On an affine tangent line of a row slice, raising the center while
+fixing both endpoints violates convexity. More generally, the old
+midpoint defect is an upper bound on the admissible increase. The
+background $u^2$ allows at most $s^2$ at zero between $-s$ and $s$,
+so an increase of $\alpha_0s$ fails when $s<\alpha_0$. For the smooth
+bump profile above, changing the height to $\alpha_0s$ at radius $s$
+adds a row Hessian eigenvalue $-6\alpha_0/s$ at the center, destroying
+convexity when $s<3\alpha_0$. Negation gives the corresponding
+restriction for column decreases. These examples explain the failure
+of particular constructions. The upper bound in Theorem~\ref{thm:main} rules out
+the larger exponent for all $D>2$.
+
+\section{Adaptation to saddle motion}\label{sec:motion}
+
+The policy of Theorem~\ref{thm:main} needs no variation parameter. To ask whether
+it could exploit small saddle motion, define motion as the infimum of
+$\sum_{t=2}^T |z_t-z_{t-1}|$ over paths of attained roundwise saddle
+points $z_t$. The infimum of the empty set is infinity. The example
+below has an actual common saddle and hence zero motion.
+
+\subsection{The cost of adaptation}
+
+Suppose a policy has unrestricted worst expected error at most $B$.
+For all sufficiently large $T$ with $B=\widetilde{O}_D(T^\rho)$ the
+choice
+\[
+  r_0^2=\frac{1152(B+\sqrt T)}{\alpha_0 T}
+\]
+is admissible. In \eqref{eq:testing} the value separation is at least
+$8(B+\sqrt T)$, so total variation is at least $3/4$.
+Equation \eqref{eq:information} forces
+\[
+  B_0\ge \frac{9}{16\cdot864\alpha_0^2\,16^D}\,
+  r_0^{-(D+4)} .
+\]
+Since $(1-\rho)(D+4)/2=\rho$, this is
+$T^\rho/\operatorname{polylog}_D(eT)$. Each stop realization shares a
+saddle, so the same worst-case lower bound holds there.
+
+During a costly visit the controller cannot tell whether the suffix
+will be constant or will select a particular support. This argument
+concerns motion of saddle points. It gives no analogous lower bound
+for the total variation of the payoff fields in the supremum norm.
+
+\subsection{Rates under the common-saddle promise}
+
+For any realized common saddle $(x_*,y_*)$ the aggregate value equals
+the sum of its payments. For $D\ge3$ both coordinates can run \eqref{eq:score}
+simultaneously on every round with $\pi_i=1$, the same $U$ and no
+measurement grid. The two conditional score identities use the same
+scalar and its complement. With $h$ within a factor four of $T^{-1/4}$,
+the projection and concentration argument \eqref{eq:score-bias} and~\eqref{eq:play} with
+$w=\lceil\log_2(64(D+1)(T+1)^5)\rceil$ applies to each coordinate.
+For the row comparator $(1-b)x_*$, Jensen over the column noise and
+contraction of the row give
+$g_i((1-b)x_*,y_i)\le f_i(x_*,y_i)+b\le f_i(x_*,y_*)+b$.
+The column comparator yields the reverse inequality. Payment
+concentration and both regret bounds give
+$\widetilde{O}_D(T^{3/4})$, using trivial play for the bounded range
+where the margin fails. The comparisons are uniform, so the common
+saddle need not be known or predictable.
+
+For $D=2$ each side uses an equally spaced list of $K=1+\lceil 2T^{1/3}\rceil$
+points in $[-1,1]$. The contraction argument of Section~\ref{sec:tree} with radius
+$T^{-1/3}$ gives one row and one column approximating the common actions
+to that one-sided accuracy against all opponents. Independent current
+draws from exponential weights on the two lists suffice. For one side
+condition first on the other draw and write the resulting costs
+$c_j\in[0,1]$, probabilities $p_j$ and selected index $I$. With
+$\gamma=1/\sqrt{KT}$ use costs
+$\widehat c_j=\mathbf 1_{\{I=j\}}c_I/(p_j+\gamma)$ and learning rate
+$\gamma$, using complements for the maximizing side. At every round
+\[
+  \mathbb E_i e^{\gamma(\widehat c_j-c_j)}\le1
+\]
+because $\gamma c_j/(p_j+\gamma)\le u/(1+u)$ with
+$u=\gamma c_j/p_j$ and $e^{u/(1+u)}\le1+u$.
+Removing the conditioning on the other draw preserves this bound.
+Iteration and a union bound give all cumulative overestimates at most
+$w/\gamma$ with failure at most $2K e^{-w}$. The log-weight inequality
+from Section~\ref{sec:tree} and the identities
+$c_I-p\cdot\widehat c=\gamma\sum_j\widehat c_j$ and
+$\sum_j p_j\widehat c_j^2\le\sum_j\widehat c_j$
+bound each realized regret on this event by
+\[
+  (\log K+w)/\gamma+(3\gamma/2)\sum_{i,j}\widehat c_{ij}.
+\]
+The last sum has expectation at most $KT$, and failure costs at most
+$T$ per side. Choosing $w=\lceil\log_2(4K(T+1)^3)\rceil$ gives
+$\widetilde{O}(T^{2/3})$ after adding the approximation cost. As before
+the common saddle sandwiches the actual total by the two comparisons.
+This proves Theorem~\ref{thm:motion} for the same aggregate benchmark as Theorem~\ref{thm:main}.
+
+\section{Computational Verification}\label{sec:verification}
+
+The companion program \texttt{verify.py} uses integers and rational
+numbers from the Python standard library. From the directory containing
+\texttt{main.tex}, the command is
+\begin{verbatim}
+OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
+\end{verbatim}
+The table summarizes the dimension ranges of several finite checks.
+Horizon construction uses integer comparisons for the probability
+budgets, including the ceiling of the binary logarithm.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Calculation & Joint dimensions tested \\
+\midrule
+Exponent identities and all splits $p+q=D$ & $2$ through $256$ \\
+Quadtree label and sampling bounds & $2$ through $24$ \\
+Section and sampling constants & $2$ through $40$ \\
+Packing and information balances & $2$ through $64$ \\
+Explicit disjoint supports and all splits & $2$, $3$, $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A deterministic replay tracks quadtree births, splits, edge ties and
+lifetime interpolation errors. Other tests examine the replacement
+basis on an oblique crease, the mean and variance of a single
+measurement with coincident labels, the inward comparisons, the
+half-section example, the formal log-odds coefficients in
+\eqref{eq:entropy} and the last interval inequality.
+
+For the lower bound, the program tests the inverse Jacobian and density
+derivative bounds at rational parameters. It distinguishes the realized
+multiplier $U(1-U)/8$ from its expectation $1/48$. At $(-1/2,0)$
+the common fold raises the shape from $1/4$ to $3/8$ and the payment
+at $U=1/2$ by $1/256$. The test also checks the extra midpoint defect
+$e/8$ across the fold at three step sizes $e$.
+
+At each tested center, including $(1/2,1/16)$, the program compares
+each component of the analytic gradient with a central difference at
+step $r_0/2$ for $r_0=1/64$. This difference is exact because the base
+is quadratic along each coordinate, the centered bump is even, and the
+fold vanishes on these segments. It then evaluates the expected
+aggregate at both ends of each segment and checks equality for
+$(n,m')=(5,5),(5,6)$, with the bump and fold switched independently
+on and off. These finite checks do not simulate the full policy or
+establish the continuum estimates and uniform guarantees over adaptive
+policies.
+
+\subsection*{Acknowledgments}
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+{\sloppy
+\begin{thebibliography}{9}
+
+\bibitem{hoeffding}
+Wassily Hoeffding.
+Probability inequalities for sums of bounded random variables.
+\emph{Journal of the American Statistical Association},
+58(301), 13--30, 1963.
+
+\bibitem{minimax}
+John von Neumann.
+Zur Theorie der Gesellschaftsspiele.
+\emph{Mathematische Annalen}, 100, 295--320, 1928.
+
+\bibitem{wu-peng}
+Peiwei Wu and Qian Peng.
+\emph{Exact Minimax Exponents for One-Point Dynamic Bandit Convex Optimization and Saddle-Point Games}.
+Zenodo, December 2026.
+\url{https://doi.org/10.5281/zenodo.25425653}.
+\newblock GitHub repository,
+\url{https://github.com/zxcipo753/one-point-dynamic-bco-and-saddle-minimax}.
+
+\end{thebibliography}
+}
+\end{document}
