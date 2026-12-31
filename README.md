@@ -73,6 +73,18 @@ The program checks finite examples and parameter balances. It does not
 run the complete policy or prove the continuum bounds, concentration
 inequalities or minimax statements.
 
+## Lean 4 formalization
+
+The accompanying release archive `minimax-nonsmooth-absolute-nash-value-regret-lean4-v201.tar.gz` formalizes the nine numbered results of the manuscript (Theorems 1–3, Corollary 1, Lemmas 1–4, and Proposition 1) under the namespace `Nash`, using Lean 4.35.0 and Mathlib. For Theorem 1, the polynomial real-arithmetic operation bound is formalized in the first-order execution model `Nash.Online.Lattice.Prog` with supplied charts, frames, and membership predicates. The file `SCOPE.md` inside the archive maps each numbered statement to its Lean declarations and records the verification boundary for the remaining thirty intermediate or variant claim groups as well as proof routes that differ from the manuscript.
+
+Because the archive unpacks directly into the current directory, extract it into a fresh subdirectory before checking its checksums and stored offline audit scripts:
+
+~~~sh
+mkdir -p lean4 && tar -xzf minimax-nonsmooth-absolute-nash-value-regret-lean4-v201.tar.gz -C lean4 && (cd lean4 && shasum -a 256 -c SHA256SUMS && for file in *.py; do python3 -W error -IB "$file" && python3 -W error -IBO "$file"; done)
+~~~
+
+Running `bash replay.sh` inside a working copy reproduces a full Lean 4.35.0 kernel and Nanoda check from source.
+
 ## Relation to the earlier results
 
 The [original ball analysis](https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret/commit/b2f1dd935d44e62fa075b92cd46346f0a346bc4b)

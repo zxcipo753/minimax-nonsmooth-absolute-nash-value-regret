@@ -1,11 +1,11 @@
 {
   "title": "Exact Minimax Time Exponents for Nonsmooth Absolute Nash Value Regret in One-Point Dynamic Zero-Sum Games",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publication_date": "2026-12-31",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "license": "CC-BY-4.0",
+  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -16,8 +16,18 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "A joint controller chooses an action pair in a changing zero-sum game and observes only the payment at that pair. We measure the expected absolute difference between cumulative payment and the value of the sum of the realized games. On a product of full-dimensional compact convex bodies of joint dimension D, the minimax order against non-anticipating adversaries is T^(1−2/(D+6)) (log(eT))^(2/(D+6)) for fixed D, with polynomial dimension factors. An anytime policy uses a weighted cover of symmetric sections to handle bounded convex–concave payoffs, including boundary discontinuities. Given separate John normalizations and exact membership oracles, its per-round real-arithmetic cost is polynomial in time and dimension. A finite-horizon minimax argument using quadratic regularization gives a smaller dimension factor. One adaptive choice of continuation forces the logarithm on smooth games. Deterministic oblivious games already force the same power of T. Two cooperating players with independent private randomness who observe only their own moves and the common payment incur linear worst-case aggregate error. One shared private uniform draw per round suffices for the joint guarantee. For the sum of the individual game values, independent players attain the order √T + T^(2/3)(P/r)^(1/3), capped at T, up to logarithms and polynomial dimension factors, where P bounds the path length of stage saddles and r is an inradius bound. A matching lower bound on balls holds even for a joint controller. A single saddle change of fixed positive budget can preserve the full aggregate-value rate.",
+  "description": "First released on 2026-12-31 (v1 DOI: 10.5281/zenodo.25821862). A joint controller chooses an action pair in a changing zero-sum game and observes only the payment at that pair. We measure the expected absolute difference between cumulative payment and the value of the sum of the realized games. On a product of full-dimensional compact convex bodies of joint dimension D, the minimax order against non-anticipating adversaries is T^(1−2/(D+6)) (log(eT))^(2/(D+6)) for fixed D, with polynomial dimension factors. An anytime policy uses a weighted cover of symmetric sections to handle bounded convex–concave payoffs, including boundary discontinuities. Given separate John normalizations and exact membership oracles, its per-round real-arithmetic cost is polynomial in time and dimension. A finite-horizon minimax argument using quadratic regularization gives a smaller dimension factor. One adaptive choice of continuation forces the logarithm on smooth games. Deterministic oblivious games already force the same power of T. Two cooperating players with independent private randomness who observe only their own moves and the common payment incur linear worst-case aggregate error. One shared private uniform draw per round suffices for the joint guarantee. For the sum of the individual game values, independent players attain the order √T + T^(2/3)(P/r)^(1/3), capped at T, up to logarithms and polynomial dimension factors, where P bounds the path length of stage saddles and r is an inradius bound. A matching lower bound on balls holds even for a joint controller. A single saddle change of fixed positive budget can preserve the full aggregate-value rate. An accompanying Lean 4 archive formalizes the nine numbered results of the manuscript, including the first-order real-arithmetic execution model Nash.Online.Lattice.Prog with supplied charts, frames, and membership predicates; the scope and boundaries of additional intermediate claim groups are documented in SCOPE.md.",
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25821861",
+      "scheme": "doi",
+      "relation": "isVersionOf"
+    },
+    {
+      "identifier": "10.5281/zenodo.25827549",
+      "scheme": "doi",
+      "relation": "isNewVersionOf"
+    },
     {
       "identifier": "https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret",
       "scheme": "url",

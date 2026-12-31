@@ -2769,8 +2769,40 @@ Section~\ref{sec:conditioning} removes the prior. The result concerns
 the minimax risk and does not improve the operation count of
 Section~\ref{sec:complexity}.
 
+\section*{Formalization}
+
+The accompanying Lean~4 archive
+\texttt{minimax-\allowbreak nonsmooth-\allowbreak absolute-\allowbreak nash-\allowbreak value-\allowbreak regret-\allowbreak lean4-\allowbreak v201.tar.gz}
+formalizes the nine numbered results of this manuscript
+(Theorems~\ref{thm:main}--\ref{thm:dynamic},
+Corollary~\ref{cor:switch}, Lemmas~\ref{lem:volume}--\ref{lem:reg},
+and Proposition~\ref{prop:tree}) in the namespace \texttt{Nash},
+using Lean~4.35.0 and Mathlib.
+In Theorem~\ref{thm:main}, the polynomial real-arithmetic operation
+bound is formalized in the first-order execution model
+\texttt{Nash.Online.Lattice.Prog} together with the supplied charts,
+frames, and membership predicates.
+The file \texttt{SCOPE.md} inside the archive maps each numbered
+statement to its Lean declarations, notes where the formal proofs take
+an alternative route (such as avoiding determinant-based bases and
+optional simplices), and documents the verification boundary for the
+remaining thirty intermediate or variant claim groups as well as the
+separate finite checks in \texttt{verify.py}.
+
+Because the archive extracts files directly into the target directory,
+unpack it into a fresh subdirectory before checking the checksums and
+running the stored offline audit scripts:
+\begin{quote}\scriptsize\ttfamily
+mkdir -p lean4 \&\& \textbackslash\\
+\hspace*{1em}tar -xzf minimax-nonsmooth-absolute-nash-value-regret-lean4-v201.tar.gz -C lean4 \&\& \textbackslash\\
+\hspace*{1em}(cd lean4 \&\& shasum -a 256 -c SHA256SUMS \&\& \textbackslash\\
+\hspace*{1.5em}for file in *.py; do python3 -W error -IB "\$file" \&\& python3 -W error -IBO "\$file"; done)
+\end{quote}
+Running \texttt{bash replay.sh} inside a working copy reproduces a
+full Lean~4.35.0 kernel and Nanoda check from source.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright
