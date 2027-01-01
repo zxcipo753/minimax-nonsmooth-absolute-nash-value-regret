@@ -10,7 +10,7 @@ authors:
   - given-names: Peiwei
     family-names: Wu
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "2.0.1"
+version: "2.0.2"
 date-released: "2026-12-31"
 repository-code: "https://github.com/zxcipo753/minimax-nonsmooth-absolute-nash-value-regret"
 identifiers:

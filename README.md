@@ -80,7 +80,12 @@ The accompanying release archive `minimax-nonsmooth-absolute-nash-value-regret-l
 Because the archive unpacks directly into the current directory, extract it into a fresh subdirectory before checking its checksums and stored offline audit scripts:
 
 ~~~sh
-mkdir -p lean4 && tar -xzf minimax-nonsmooth-absolute-nash-value-regret-lean4-v201.tar.gz -C lean4 && (cd lean4 && shasum -a 256 -c SHA256SUMS && for file in *.py; do python3 -W error -IB "$file" && python3 -W error -IBO "$file"; done)
+mkdir -p lean4 && tar -xzf minimax-nonsmooth-absolute-nash-value-regret-lean4-v201.tar.gz -C lean4 && (
+  cd lean4 && shasum -a 256 -c SHA256SUMS && for file in *.py; do
+    python3 -W error -IB "$file" || exit 1
+    python3 -W error -IBO "$file" || exit 1
+  done
+)
 ~~~
 
 Running `bash replay.sh` inside a working copy reproduces a full Lean 4.35.0 kernel and Nanoda check from source.
@@ -98,5 +103,8 @@ gives the smooth aggregate upper rate and the oblivious lower power on
 balls. The current paper includes the testing and payment-control
 arguments and proves the matching adaptive logarithmic lower bound.
 
-[CITATION.cff](CITATION.cff) describes the verification software.
-[.zenodo.json](.zenodo.json) describes the preprint.
+[CITATION.cff](CITATION.cff) describes the verification software and preferred preprint citation.
+
+## AI Disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
